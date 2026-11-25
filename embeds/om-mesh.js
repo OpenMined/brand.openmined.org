@@ -50,11 +50,15 @@
  *
  * Every attribute can change at any time; the field updates live. Size it with CSS: it fills its box, and the field stretches
  * with it, like the raster did.
- * Reduced-motion visitors get one still frame.
+ * Reduced-motion visitors, and software renderers, get one still frame. The
+ * WebGL context waits until the page has painted (/components/gl-gate.js); until
+ * then the box is empty, so whatever is behind it shows, and the field fades in
+ * on its first frame.
  * ════════════════════════════════════════════════════════════════════
  */
 
 import { PALETTE, resample } from './brand-colors.js';
+import { afterPaint, stillOnly } from './gl-gate.js';
 
 const P = PALETTE;
 const DEFAULT = [P.gold, P.orange, P.red, P.violet, P.blue, P.teal, P.green, P.lime];
@@ -373,7 +377,6 @@ class OmMesh extends HTMLElement {
     this._booted = true;
 
     this._readAttrs();
-    this._static = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     this._mx = 0.5; this._my = 0.5; this._smx = 0.5; this._smy = 0.5;
     this._mouseStr = 0; this._tMouseStr = 0;
     this._visible = true; this._rafId = null; this._elapsed = 0; this._lastTs = null;
@@ -381,16 +384,24 @@ class OmMesh extends HTMLElement {
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML =
       '<style>:host{display:block;position:relative;overflow:hidden}' +
-      'canvas{position:absolute;inset:0;display:block;width:100%;height:100%}</style>' +
+      'canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .6s ease}' +
+      'canvas.ready{opacity:1}' +
+      '@media (prefers-reduced-motion:reduce){canvas{transition:none}}</style>' +
       '<canvas></canvas>';
     this._canvas = root.querySelector('canvas');
 
-    this._initGL();
-    this._bindEvents();
+    // The box sizes now; the context waits for a painted page (gl-gate.js).
     this._ro = new ResizeObserver(() => this._applySize());
     this._ro.observe(this);
-    this._applySize();
-    this._start();
+    afterPaint().then(() => {
+      if (this._destroyed) return;
+      this._initGL();
+      if (!this._gl) return;
+      this._static = stillOnly(this._gl);
+      this._bindEvents();
+      this._applySize();
+      this._start();
+    });
   }
 
   disconnectedCallback() {
@@ -476,6 +487,7 @@ class OmMesh extends HTMLElement {
     gl.uniform1f(u.mode, this._mode);
     for (const [k, loc] of u.params) gl.uniform1f(loc, this._p[k]);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!this._shown) { this._shown = true; this._canvas.classList.add('ready'); }
   }
 
   _start() {

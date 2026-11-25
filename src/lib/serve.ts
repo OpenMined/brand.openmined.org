@@ -110,10 +110,12 @@ export async function singleEmbed(name: string) {
   const { build } = await import('esbuild');
   const colors = brandColorsJs();
   const r = await build({
-    entryPoints: [join(ROOT, 'public/embeds', name)], bundle: true, format: 'esm', write: false, target: 'es2020', legalComments: 'inline',
+    entryPoints: [join(ROOT, 'embeds', name)], bundle: true, format: 'esm', write: false, target: 'es2020', legalComments: 'inline',
     plugins: [{ name: 'brand-colors', setup(b) {
       b.onResolve({ filter: /brand-colors\.js$/ }, () => ({ path: 'brand-colors', namespace: 'omds' }));
       b.onLoad({ filter: /.*/, namespace: 'omds' }, () => ({ contents: colors, loader: 'js' }));
+      // ./gl-gate.js is served beside the embeds (src/pages/embeds/gl-gate.js.ts); its source is components/.
+      b.onResolve({ filter: /^\.\/gl-gate\.js$/ }, () => ({ path: join(ROOT, 'components/gl-gate.js') }));
     } }],
   });
   return stamped(r.outputFiles[0].text, 'js');

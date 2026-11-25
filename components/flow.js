@@ -2,17 +2,19 @@
  * FLOW — the shared WebGL renderer (design/behaviors/color-moves.md, "Where it runs").
  *
  * One WebGL context and one animation loop for the whole page, drawing any
- * number of short-lived placements: a hover card's colorflow, and later any
- * other small graphic that comes and goes. Each placement is a plain 2D canvas
+ * number of placements: short-lived ones (a hover card's colorflow) and graphics
+ * that stay in place on a page. New WebGL starts here (design/guidelines/
+ * webgl-waits-for-paint.md, "Which route"). Each placement is a plain 2D canvas
  * inside its target; every frame the renderer draws the placement's unit into
  * its own (hidden) WebGL canvas and copies the result across. 2D canvases are
  * cheap to make and drop, so placements are created on demand and removed when
  * done; the WebGL context is made once, on first use, and kept.
  *
- * A unit is an animation: a fragment shader and how many color stops it takes
- * (units/). The renderer only supplies uTime (seconds), uRes (device pixels),
+ * A unit is an animation: { id, frag, stops }, a fragment shader and how many
+ * color stops it takes. It lives with the script that uses it (card-flow.js holds
+ * the hover cards' units). The renderer only supplies uTime (seconds), uRes (device pixels),
  * uDpr (device pixels per CSS pixel), uSeed (0–1, per placement) and uColors (the stops, linear 0–1 sRGB), so a
- * unit can be any structure. Standalone embeds (public/embeds/) stay their own
+ * unit can be any structure. Standalone embeds (embeds/) stay their own
  * thing; a unit can be wrapped as one later.
  *
  * Why one renderer: browsers cap the live WebGL contexts on a page (Chrome drops
@@ -22,9 +24,15 @@
  *   import { place, cssColors } from './flow.js';
  *   const p = place(el, unit, cssColors(el, ['--green-key', …]));   p.remove() when done
  *
- * Reduced motion: a placement draws one still frame. The loop runs only while
- * an animated placement exists; the browser pauses it in a hidden tab.
+ * The context is made after the page has painted (gl-gate.js): a placement's
+ * canvas goes in at once and starts drawing then. Reduced motion and software
+ * renderers: a placement draws one still frame. Each animated placement keeps its
+ * own clock, which stops while it is off-screen and picks up where it left off;
+ * the loop runs only while an animated placement is on screen, and the browser
+ * pauses it in a hidden tab.
  */
+
+import { afterPaint, stillOnly } from './gl-gate.js';
 
 const VS = 'attribute vec2 aPos; varying vec2 vUV; void main() { vUV = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }';
 const MAX_DPR = 2;
@@ -36,7 +44,18 @@ let failed = false;
 const programs = new Map();
 const live = new Set();
 let raf = 0;
-const t0 = performance.now();
+let last = 0; // the previous frame's timestamp; 0 while the loop is stopped
+let painted = false;
+afterPaint().then(() => { painted = true; kick(); });
+
+// Placements off-screen don't advance or draw; one observer for all of them.
+const byEl = new WeakMap();
+const io = typeof IntersectionObserver === 'function'
+  ? new IntersectionObserver((entries) => entries.forEach((e) => {
+    const p = byEl.get(e.target);
+    if (p) { p.visible = e.isIntersecting; if (p.visible) kick(); }
+  }))
+  : null;
 
 function setup(g) {
   const buf = g.createBuffer();
@@ -108,29 +127,35 @@ function draw(p, time) {
 
 function frame(now) {
   raf = 0;
-  const time = (now - t0) / 1000;
+  if (!context()) return; // no WebGL: placements stay empty canvases
+  // A gap (a pause, a hidden tab) counts as one frame, so time picks up where it left off.
+  const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
+  last = now;
   let animated = false;
   live.forEach((p) => {
+    if (p.still === null) p.still = stillOnly(gl);
     if (p.still) { if (!p.drawn) draw(p, 12 + p.seed * 40); }
-    else { draw(p, time * p.speed + p.seed * 40); animated = true; }
+    else if (p.visible) { p.time += dt * p.speed; draw(p, p.time); animated = true; }
   });
   if (animated) raf = requestAnimationFrame(frame);
+  else last = 0;
 }
 
-function kick() { if (!raf && live.size) raf = requestAnimationFrame(frame); }
+function kick() { if (painted && !raf && live.size) raf = requestAnimationFrame(frame); }
 
 /** Put a unit into `target` as a canvas (class `className`). Colors: `unit.stops`
  *  sRGB triples, 0–1 (see cssColors). `speed` scales its time (2 = twice as fast).
- *  Remove it when it's done. */
+ *  Remove it when it's done. Null where WebGL is known to be unavailable; before
+ *  the page has painted, the canvas goes in now and draws once it has. */
 export function place(target, unit, colors, className = '', speed = 1) {
-  if (!context()) return null;
+  if (failed) return null;
   const el = document.createElement('canvas');
   el.className = className;
   el.setAttribute('aria-hidden', 'true');
   target.append(el);
   const p = {
     el, ctx: el.getContext('2d'), unit, colors, seed: Math.random(), speed, w: 0, h: 0, dpr: 1,
-    still: matchMedia('(prefers-reduced-motion: reduce)').matches, drawn: false,
+    still: null, drawn: false, visible: true, time: 0,
     ro: new ResizeObserver(() => {
       const dpr = p.dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
       p.w = el.width = Math.round(el.clientWidth * dpr);
@@ -138,12 +163,14 @@ export function place(target, unit, colors, className = '', speed = 1) {
       p.drawn = false; kick();
     }),
   };
+  p.time = p.seed * 40;
   p.ro.observe(el);
+  if (io) { byEl.set(el, p); io.observe(el); }
   live.add(p);
   kick();
   return {
     el,
-    remove() { p.ro.disconnect(); live.delete(p); el.remove(); },
+    remove() { p.ro.disconnect(); io?.unobserve(el); live.delete(p); el.remove(); },
     recolor(c) { p.colors = c; p.drawn = false; kick(); },
     setSpeed(n) { p.speed = n; },
   };

@@ -14,10 +14,15 @@
  * Size it however you like — it defaults to a 1:1 square and fills its box.
  * Each element is independent (multiple per page is fine) and cleans itself
  * up on removal. Colors come from brand-colors.js — never hand-typed here.
+ *
+ * Reduced-motion visitors, and software renderers, get one still frame. The
+ * WebGL context waits until the page has painted (/components/gl-gate.js), and
+ * the graphic fades in on its first frame.
  * ════════════════════════════════════════════════════════════════════
  */
 
 import { resolveGradient } from './brand-colors.js';
+import { afterPaint, stillOnly } from './gl-gate.js';
 
 const VS = [
   'attribute vec2 aPos;',
@@ -164,7 +169,9 @@ class OmDiamond extends HTMLElement {
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML =
       '<style>:host{display:block;position:relative;aspect-ratio:1/1;overflow:hidden}' +
-      'canvas{position:absolute;inset:0;width:100%;height:100%;display:block}</style>' +
+      'canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s ease}' +
+      'canvas.ready{opacity:1}' +
+      '@media (prefers-reduced-motion:reduce){canvas{transition:none}}</style>' +
       '<canvas></canvas>';
     this._canvas = root.querySelector('canvas');
 
@@ -179,9 +186,17 @@ class OmDiamond extends HTMLElement {
     this._visible = true; this._rafId = null; this._destroyed = false;
     this._gl = null; this._u = null;
 
-    this._initGL();
-    this._bindEvents();
-    this._start();
+    // The context waits for a painted page; reduced motion and software
+    // renderers get one still frame (gl-gate.js).
+    afterPaint().then(() => {
+      if (this._destroyed) return;
+      this._initGL();
+      if (!this._gl) return;
+      this._static = stillOnly(this._gl);
+      if (this._static) { this._drawFrame(); return; }
+      this._bindEvents();
+      this._start();
+    });
   }
 
   disconnectedCallback() {
@@ -247,6 +262,7 @@ class OmDiamond extends HTMLElement {
     this._canvas.width = Math.round(w * dpr);
     this._canvas.height = Math.round(h * dpr);
     this._gl.viewport(0, 0, this._canvas.width, this._canvas.height);
+    if (this._static) this._drawFrame();
   }
 
   _bindEvents() {
@@ -261,6 +277,46 @@ class OmDiamond extends HTMLElement {
     this.addEventListener('mouseleave', this._onLeave, { passive: true });
   }
 
+  /** One frame at the current time; a still frame when nothing advances it. */
+  _drawFrame() {
+    const gl = this._gl, u = this._u;
+    if (this._destroyed || !gl || !u) return;
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    const s = SHADER;
+    const g = prepareGradient(this._colors, s.wrap);
+    gl.uniform1f(u.uTime, this._elapsed);
+    gl.uniform2f(u.uRes, this._canvas.width, this._canvas.height);
+    gl.uniform2f(u.uMouse, this._smx, this._smy);
+    gl.uniform1f(u.uGN, g.count);
+    for (let i = 0; i < 10; i++) {
+      if (i < g.count) { gl.uniform3fv(u['uGC' + i], g.colors[i]); gl.uniform1f(u['uGS' + i], g.stops[i]); }
+    }
+    gl.uniform1f(u.uClusters, s.clusters);
+    gl.uniform1f(u.uWrap, s.wrap ? 1 : 0);
+    gl.uniform1f(u.uAlongFlow, s.alongFlow);
+    gl.uniform1f(u.uAcrossFlow, s.acrossFlow);
+    gl.uniform1f(u.uRadial, s.radial);
+    gl.uniform1f(u.uFlowSpeed, s.flowSpeed);
+    gl.uniform1f(u.uFlowAngle, s.flowAngle);
+    gl.uniform1f(u.uColorNoise, s.colorNoise);
+    gl.uniform1f(u.uSize, s.size);
+    gl.uniform1f(u.uRoundness, s.roundness);
+    gl.uniform1f(u.uSoftness, s.softness);
+    gl.uniform1f(u.uNoiseAmp, s.noiseAmp);
+    gl.uniform1f(u.uNoiseScale, s.noiseScale);
+    gl.uniform1f(u.uNoiseSpeed, s.noiseSpeed);
+    gl.uniform1f(u.uAmbient, s.ambient);
+    gl.uniform1f(u.uAlphaPow, s.alphaPow);
+    gl.uniform1f(u.uOpacity, s.opacity);
+    gl.uniform1f(u.uSaturation, s.saturation);
+    gl.uniform1f(u.uTurbulence, s.turbulence);
+    gl.uniform1f(u.uAttract, s.attract);
+    gl.uniform1f(u.uRipple, s.ripple);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!this._shown) { this._shown = true; this._canvas.classList.add('ready'); }
+  }
+
   _start() {
     this._visible = true;
     const loop = (ts) => {
@@ -272,42 +328,7 @@ class OmDiamond extends HTMLElement {
       this._smx += (this._mx - this._smx) * 0.08;
       this._smy += (this._my - this._smy) * 0.08;
 
-      const gl = this._gl, u = this._u;
-      if (gl && u) {
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        const s = SHADER;
-        const g = prepareGradient(this._colors, s.wrap);
-        gl.uniform1f(u.uTime, this._elapsed);
-        gl.uniform2f(u.uRes, this._canvas.width, this._canvas.height);
-        gl.uniform2f(u.uMouse, this._smx, this._smy);
-        gl.uniform1f(u.uGN, g.count);
-        for (let i = 0; i < 10; i++) {
-          if (i < g.count) { gl.uniform3fv(u['uGC' + i], g.colors[i]); gl.uniform1f(u['uGS' + i], g.stops[i]); }
-        }
-        gl.uniform1f(u.uClusters, s.clusters);
-        gl.uniform1f(u.uWrap, s.wrap ? 1 : 0);
-        gl.uniform1f(u.uAlongFlow, s.alongFlow);
-        gl.uniform1f(u.uAcrossFlow, s.acrossFlow);
-        gl.uniform1f(u.uRadial, s.radial);
-        gl.uniform1f(u.uFlowSpeed, s.flowSpeed);
-        gl.uniform1f(u.uFlowAngle, s.flowAngle);
-        gl.uniform1f(u.uColorNoise, s.colorNoise);
-        gl.uniform1f(u.uSize, s.size);
-        gl.uniform1f(u.uRoundness, s.roundness);
-        gl.uniform1f(u.uSoftness, s.softness);
-        gl.uniform1f(u.uNoiseAmp, s.noiseAmp);
-        gl.uniform1f(u.uNoiseScale, s.noiseScale);
-        gl.uniform1f(u.uNoiseSpeed, s.noiseSpeed);
-        gl.uniform1f(u.uAmbient, s.ambient);
-        gl.uniform1f(u.uAlphaPow, s.alphaPow);
-        gl.uniform1f(u.uOpacity, s.opacity);
-        gl.uniform1f(u.uSaturation, s.saturation);
-        gl.uniform1f(u.uTurbulence, s.turbulence);
-        gl.uniform1f(u.uAttract, s.attract);
-        gl.uniform1f(u.uRipple, s.ripple);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      }
+      this._drawFrame();
       this._rafId = requestAnimationFrame(loop);
     };
 

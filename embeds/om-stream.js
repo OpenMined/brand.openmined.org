@@ -20,10 +20,15 @@
  *
  * Each element is independent and cleans itself up on removal. Colors come
  * from brand-colors.js — never hand-typed here.
+ *
+ * Reduced-motion visitors, and software renderers, get one still frame. The
+ * WebGL context waits until the page has painted (/components/gl-gate.js), and
+ * the graphic fades in on its first frame.
  * ════════════════════════════════════════════════════════════════════
  */
 
 import { resolveGradient, resample } from './brand-colors.js';
+import { afterPaint, stillOnly } from './gl-gate.js';
 
 const VS_SOURCE = [
   'attribute vec2 aPos;',
@@ -217,16 +222,26 @@ class OmStream extends HTMLElement {
     root.innerHTML =
       '<style>:host{position:relative;width:100%;overflow:hidden;display:block}' +
       '.se-inner{position:absolute;left:0;right:0}' +
-      'canvas{display:block;width:100%;height:100%}</style>' +
+      'canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .6s ease}' +
+      'canvas.ready{opacity:1}' +
+      '@media (prefers-reduced-motion:reduce){canvas{transition:none}}</style>' +
       '<div class="se-inner"><canvas></canvas></div>';
     this._inner = root.querySelector('.se-inner');
     this._canvas = root.querySelector('canvas');
 
+    // Layout now; the context waits for a painted page, and reduced motion and
+    // software renderers get one still frame (gl-gate.js).
     this._applyCrop();
-    this._initGL();
-    this._bindEvents();
-    this._initResize();
-    this._start();
+    afterPaint().then(() => {
+      if (this._destroyed) return;
+      this._initGL();
+      if (!this._gl) return;
+      this._static = stillOnly(this._gl);
+      this._initResize();
+      if (this._static) return; // _initResize drew the still frame
+      this._bindEvents();
+      this._start();
+    });
   }
 
   disconnectedCallback() {
@@ -236,7 +251,7 @@ class OmStream extends HTMLElement {
     if (this._ro) this._ro.disconnect();
     if (this._resizeFn) window.removeEventListener('resize', this._resizeFn);
     if (this._onVisibility) document.removeEventListener('visibilitychange', this._onVisibility);
-    document.removeEventListener('mousemove', this._onMove);
+    if (this._onMove) document.removeEventListener('mousemove', this._onMove);
     if (this._gl && this._prog) this._gl.deleteProgram(this._prog);
   }
 
@@ -348,6 +363,7 @@ class OmStream extends HTMLElement {
     gl.uniform1f(u.rotAcross, (ra === 'across' || ra === 'spiral') ? 1.0 : 0.0);
     gl.uniform3fv(u.colors, this._cfg.gradient);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!this._shown) { this._shown = true; this._canvas.classList.add('ready'); }
   }
 
   _start() {

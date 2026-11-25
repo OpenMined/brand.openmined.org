@@ -4,6 +4,6 @@ import type { GetStaticPaths } from 'astro';
 import { respond, singleEmbed, walk } from '../../../lib/serve';
 
 export const getStaticPaths = (() =>
-  walk('public/embeds', f => /^om-.*\.js$/.test(f)).map(file => ({ params: { file } }))) satisfies GetStaticPaths;
+  walk('embeds', f => /^om-.*\.js$/.test(f)).map(file => ({ params: { file } }))) satisfies GetStaticPaths;
 
 export const GET = async ({ params }: { params: { file: string } }) => respond(await singleEmbed(params.file), 'js');

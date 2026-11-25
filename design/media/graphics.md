@@ -23,6 +23,7 @@ guidance:
   - behaviors/color-moves
   - guidelines/graphics-draw-from-palette
   - guidelines/graphics-use-fixed-steps
+  - guidelines/webgl-waits-for-paint
   - guidelines/graphics-use-brand-fonts
   - guidelines/violet-and-blue-never-pair
   - foundations/lines

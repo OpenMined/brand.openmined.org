@@ -27,7 +27,7 @@ npm run build:review   # the same, with drafts shown
 | Components | `components/` | `/components/*`, `/omds.css`, `/omds.js` |
 | Icons | `icons/set.json` (+ Tabler, Lucide, `public/icons/`) | `/icons/set/*` |
 | Logos, tool and organization marks | `public/logos/` | `/logos/*` |
-| Brand graphics (`<om-*>`) | `public/embeds/` | `/embeds/*` |
+| Brand graphics (`<om-*>`) | `embeds/` | `/embeds/*` |
 | Examples | `src/pages/examples/` | `/examples/*` |
 
 `CLAUDE.md` has the working rules for this repo. Feedback on the system: the
