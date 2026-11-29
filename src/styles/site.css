@@ -406,6 +406,8 @@ a:hover { text-decoration-color: currentColor; }
 .toolmark__mark { display: grid; place-items: center; width: 32px; height: 32px; color: var(--text-headline); }
 .toolmark__mark img, .toolmark__glyph { width: 32px; height: 32px; }
 .toolmark__name { font-size: var(--font-size-xs); color: var(--text-body); text-align: center; }
+.tool-products { margin-top: var(--spacing-2xl); }
+.tool-products .toolmark__mark img { object-fit: contain; }
 .logo-spec { height: 40px; width: auto; align-self: flex-start; }
 .icon-cmp td { vertical-align: middle; }
 /* .tbl .icon-cmp__glyph: beats `.tbl td`'s body color, so both columns draw in the headline color. */

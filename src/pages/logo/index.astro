@@ -33,6 +33,18 @@ const TOOLS = Object.entries(BRANDS)
     mono: readFileSync(join(TOOLS_DIR, b.icon), 'utf8').replace(/<svg/, '<svg class="toolmark__glyph" aria-hidden="true" focusable="false"'),
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
+/* Google's product icons: color only, since Google allows no one-color or recolored product icon, so they sit apart from the tabs. */
+const PRODUCT_NAMES: Record<string, string> = {
+  gmail: 'Gmail', drive: 'Google Drive', calendar: 'Google Calendar', docs: 'Google Docs', sheets: 'Google Sheets', slides: 'Google Slides',
+  meet: 'Google Meet', forms: 'Google Forms', chat: 'Google Chat', keep: 'Google Keep', maps: 'Google Maps', photos: 'Google Photos',
+  analytics: 'Google Analytics', cloud: 'Google Cloud', 'search-console': 'Google Search Console', ads: 'Google Ads',
+};
+const googleProducts = BRANDS.google?.products;
+const PRODUCTS = (googleProducts?.items ?? []).map(key => {
+  const file = `${googleProducts!.dir}/${key}.svg`;
+  if (!existsSync(join(TOOLS_DIR, file))) throw new Error(`tools.json lists Google product "${key}", but public/logos/tools/${file} is missing`);
+  return { key, name: PRODUCT_NAMES[key] ?? `Google ${key}`, src: `/logos/tools/${file}` };
+});
 const toolRule = doc('guidelines/tool-marks-as-supplied');
 
 /* Organizations (public/logos/orgs/orgs.json): marks of organizations OpenMined has
@@ -100,6 +112,20 @@ const NAV: [string, string][] = [['logo', 'The logo'], ['files', 'Files'], ['too
           </ul>
         </div>
       </div>
+      {PRODUCTS.length > 0 && (
+        <div class="logo-group tool-products">
+          <h3>Google products</h3>
+          <p>{PRODUCTS.length} Google product icons, from <code>google/products/</code>. In color only: Google's guidelines allow no one-color or recolored product icon.</p>
+          <ul class="toolmarks">
+            {PRODUCTS.map(p => (
+              <li title={`${p.name}, a trademark of ${BRANDS.google.trademark}`}>
+                <span class="toolmark__mark"><img src={p.src} alt="" width="32" height="32" /></span>
+                <span class="toolmark__name">{p.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <p class="muted">Each mark is the trademark of its owner, served at <code>/logos/tools/&lt;name&gt;/</code>. Used inline next to text, they follow the <a href="/icons/#sizes">icon sizes</a>.</p>
     </div>
   </section>

@@ -27,6 +27,8 @@ export type Tool = {
   monoRestricted?: boolean; monoTerms?: string;
   preferColor?: boolean; preferColorReason?: string;
   permissionNeeded?: boolean; permissionTerms?: string;
+  /** A brand's product icons, in color only (Google's): one `<dir>/<item>.svg` per item. */
+  products?: { _comment?: string; dir: string; items: string[] };
 };
 export const BRANDS = DATA.brands as Record<string, Tool>;
 
