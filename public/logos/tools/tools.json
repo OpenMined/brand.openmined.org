@@ -480,7 +480,7 @@
       },
       "notes": "icon = Zapier's app icon from its brand site (\"App Icon.svg\", an artboard of the icon at six sizes): the 150px master tile (orange #FF4F00, 27px corners, the off-white #FFFDF9 wordmark), its rect and seven paths copied unchanged. icon.svg = that tile in currentColor with the wordmark knocked out (one evenodd path). Replaces an earlier redrawn 24px badge. lockup = the '_zapier' brandmark (orange underscore + near-black wordmark); mono = currentColor knockout.",
       "license": "Per Zapier's brand guidelines (https://brand.zapier.com).",
-      "usage": "The app icon or the lockup as supplied, per Zapier's brand guidelines. One color: icon.svg (the tile with the wordmark knocked out), like every other mark, by the brand owner's choice (2026-11-30). The wordmark inside the tile reads from about 24px; at 20px the tile shape carries it, so show the name beside it.",
+      "usage": "The app icon or the lockup as supplied, per Zapier's brand guidelines. One color: icon.svg (the tile with the wordmark knocked out), like every other mark, by the brand owner's choice (2026-11-29). The wordmark inside the tile reads from about 24px; at 20px the tile shape carries it, so show the name beside it.",
       "gaps": [],
       "checked": "2026-11-29",
       "version": "current brand (2022 rebrand), app icon per brand.zapier.com, 2026-11",
