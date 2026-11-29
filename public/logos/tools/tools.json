@@ -474,15 +474,13 @@
       "brandColor": "#FF4F00",
       "icon": "zapier/icon.svg",
       "iconColor": "zapier/icon-color.svg",
-      "preferColor": true,
-      "preferColorReason": "Zapier's mark is the 'zapier' wordmark, and its own small icon is the same: the browser-tab icon zapier.com serves (favicon.ico, checked 2026-11-25) is the wordmark on the orange tile, and Zapier publishes no smaller glyph (the asterisk belongs to the retired brand). Show the color app icon, with the name beside it.",
       "lockup": {
         "main": "zapier/logo.svg",
         "mono": "zapier/logo-mono.svg"
       },
       "notes": "icon = Zapier's app icon from its brand site (\"App Icon.svg\", an artboard of the icon at six sizes): the 150px master tile (orange #FF4F00, 27px corners, the off-white #FFFDF9 wordmark), its rect and seven paths copied unchanged. icon.svg = that tile in currentColor with the wordmark knocked out (one evenodd path). Replaces an earlier redrawn 24px badge. lockup = the '_zapier' brandmark (orange underscore + near-black wordmark); mono = currentColor knockout.",
       "license": "Per Zapier's brand guidelines (https://brand.zapier.com).",
-      "usage": "The orange app icon or the lockup as supplied, per Zapier's brand guidelines. The wordmark doesn't read under about 32px: show the name beside it.",
+      "usage": "The app icon or the lockup as supplied, per Zapier's brand guidelines. One color: icon.svg (the tile with the wordmark knocked out), like every other mark, by the brand owner's choice (2026-11-30). The wordmark inside the tile reads from about 24px; at 20px the tile shape carries it, so show the name beside it.",
       "gaps": [],
       "checked": "2026-11-29",
       "version": "current brand (2022 rebrand), app icon per brand.zapier.com, 2026-11",
