@@ -133,8 +133,7 @@ Cloudflare Pages builds from this repository (Git integration; no deploy token i
 running `npm ci && npm run build:pages`: `tokens:check`, `lint` and `build` → `dist/`, so a
 failing check stops the deploy (`lint.yml` runs the same checks and a production build on
 every pull request). Production changes only when `main` changes (a merged pull request, or
-a direct push by a design maintainer), on an explicit go. Every other branch, and every pull
-request from this repository, gets a preview at its own `*.pages.dev` address, built with
-drafts shown (`OMDS_DRAFTS=1`, as `npm run build:review`); `dependabot/*` branches and pull
-requests from forks get none. Previews aren't linked from the site, but anyone can open one:
-their addresses show on the pull requests' public checks.
+a direct push by a design maintainer), on an explicit go. Previews are off on purpose (since 2026-11-29): a branch's
+`wrangler.toml` could defeat the step that scrubs the GitHub clone credential from the build,
+so no branch or pull request gets a `*.pages.dev` preview. Check a change locally with
+`npm run build:review` (drafts shown, `OMDS_DRAFTS=1`).
