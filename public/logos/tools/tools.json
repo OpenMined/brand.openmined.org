@@ -480,10 +480,17 @@
         "main": "zapier/logo.svg",
         "mono": "zapier/logo-mono.svg"
       },
-      "notes": "icon = the official post-2022 app badge (orange box + white wordmark — matches zapier.com favicon); icon-color in Zapier orange #FF4F00. lockup = the '_zapier' brandmark (orange underscore + near-black wordmark); mono = currentColor knockout.",
+      "notes": "icon = Zapier's app icon from its brand site (\"App Icon.svg\", an artboard of the icon at six sizes): the 150px master tile (orange #FF4F00, 27px corners, the off-white #FFFDF9 wordmark), its rect and seven paths copied unchanged. icon.svg = that tile in currentColor with the wordmark knocked out (one evenodd path). Replaces an earlier redrawn 24px badge. lockup = the '_zapier' brandmark (orange underscore + near-black wordmark); mono = currentColor knockout.",
       "license": "Per Zapier's brand guidelines (https://brand.zapier.com).",
       "usage": "The orange app icon or the lockup as supplied, per Zapier's brand guidelines. The wordmark doesn't read under about 32px: show the name beside it.",
-      "gaps": []
+      "gaps": [],
+      "checked": "2026-11-29",
+      "version": "current brand (2022 rebrand), app icon per brand.zapier.com, 2026-11",
+      "sourceFiles": {
+        "zapier/icon-color.svg": "https://brand.zapier.com (Logo page, \"App Icon.svg\": https://firebasestorage.googleapis.com/v0/b/standards-site-beta.appspot.com/o/documents%2F279072ea39f%2F8fc2c38ae5f%2FApp%20Icon.svg) (the 150px tile)",
+        "zapier/icon.svg": "https://brand.zapier.com (Logo page, \"App Icon.svg\": https://firebasestorage.googleapis.com/v0/b/standards-site-beta.appspot.com/o/documents%2F279072ea39f%2F8fc2c38ae5f%2FApp%20Icon.svg) (the 150px tile, currentColor, wordmark knocked out)"
+      },
+      "modeCheck": "A tile mark: the off-white wordmark sits inside the orange tile, so it reads against the tile in both modes."
     },
     "wordpress": {
       "name": "WordPress",
@@ -1119,6 +1126,54 @@
       "sourceFiles": {
         "youtube/icon-color.svg": "https://www.youtube.com/ (header logo, inline SVG; the icon's two paths)",
         "youtube/icon.svg": "https://www.youtube.com/ (header logo, inline SVG; the icon's two paths as one evenodd path, currentColor)"
+      }
+    },
+    "dataforseo": {
+      "name": "DataForSEO",
+      "trademark": "DataForSEO OU",
+      "source": "https://dataforseo.com",
+      "brandColor": "#29319A",
+      "icon": "dataforseo/icon.svg",
+      "iconColor": "dataforseo/icon-color.svg",
+      "notes": "The mark is the magnifier 'Q' in blue and yellow (since 2022; the green molecule mark in the 2016 logo is retired). DataForSEO publishes no brand kit, and dataforseo.com serves its logo and icon as PNGs; its docs site serves the full logo as SVG. icon-color = the mark cut out of that SVG: its paths and mask copied unchanged, viewBox set to a 30 x 30 square on the mark's centre. icon.svg = the same outline in currentColor. Checked against the 512px favicon dataforseo.com serves: 99.3% of pixels agree (the SVG's mark is 3.6% narrower than the favicon's circle; the edges otherwise match). The docs SVG's two colors (#29319A, #EFCF2F) differ slightly from the favicon's (#202D9E, #FBD000); the vector's are kept.",
+      "gaps": [
+        "no official light-mode lockup as SVG: the docs site's logo.svg has a white wordmark (for dark headers); the navy-wordmark logo is a PNG only (dataforseo.com/wp-content/uploads/2022/04/ukr-logo_429.png)"
+      ],
+      "lockup": null,
+      "checked": "2026-11-29",
+      "version": "current mark (magnifier 'Q', blue and yellow), 2026-11",
+      "license": "No published logo terms or brand kit (dataforseo.com/brand and /press-kit return 404). Its affiliate rules ask affiliates to \"Use the brand assets we provide without altering the logo\" (https://dataforseo.com/affiliate-program). Nominative use.",
+      "usage": "The color icon as supplied; one color where needed. No published terms for non-affiliates; nominative use.",
+      "sourceFiles": {
+        "dataforseo/icon-color.svg": "https://docs.dataforseo.com/v3/wp-content/themes/dataforseo/assets/img/logo.svg (the mark: its path, mask and masked fill)",
+        "dataforseo/icon.svg": "https://docs.dataforseo.com/v3/wp-content/themes/dataforseo/assets/img/logo.svg (the mark's outline, currentColor)"
+      },
+      "modeCheck": "A two-color mark split across its middle: on light the blue half carries it (the yellow is about 1.4:1 on white), on dark the yellow half does (the blue is about 1.4:1 on the highest raised surface). DataForSEO shows it the same way on white and on its navy header, and publishes no other version."
+    },
+    "gusto": {
+      "name": "Gusto",
+      "trademark": "Gusto, Inc.",
+      "source": "https://docs.gusto.com",
+      "brandColor": "#F45D48",
+      "icon": "gusto/icon.svg",
+      "iconColor": "gusto/icon-color.svg",
+      "lockup": {
+        "main": "gusto/logo.svg",
+        "mono": "gusto/logo-mono.svg"
+      },
+      "notes": "icon = Gusto's 'g' in guava (#F45D48), the favicon of Gusto's developer docs (docs.gusto.com); viewBox squared to 41 x 41 around the owner's 24.1 x 41 drawing, path unchanged. lockup = the guava 'gusto' wordmark from the same site's header; mono = currentColor. gusto.com returns 403 to automated requests, so its press page wasn't checked.",
+      "gaps": [
+        "gusto.com's press page and any brand kit not checked (403 to automated requests); confirm the files and terms there"
+      ],
+      "checked": "2026-11-29",
+      "version": "current on docs.gusto.com, 2026-11",
+      "license": "Trademark of Gusto, Inc. No logo terms found on docs.gusto.com; gusto.com's terms not checked (403 to automated requests). Nominative use.",
+      "usage": "The guava 'g' or wordmark as supplied; one color where needed. Terms not yet checked.",
+      "sourceFiles": {
+        "gusto/icon-color.svg": "https://files.readme.io/c9607aa-gusto-favicon.svg",
+        "gusto/icon.svg": "https://files.readme.io/c9607aa-gusto-favicon.svg (currentColor)",
+        "gusto/logo.svg": "https://files.readme.io/000ba2a-gusto-logo.svg",
+        "gusto/logo-mono.svg": "https://files.readme.io/000ba2a-gusto-logo.svg (currentColor)"
       }
     }
   }
