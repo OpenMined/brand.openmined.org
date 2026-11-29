@@ -930,7 +930,7 @@
       "icon": "docusign/icon.svg",
       "iconColor": "docusign/icon-color.svg",
       "monoRestricted": true,
-      "monoTerms": "Docusign's logo guidelines: the one-color Nexus knocks out its center, which this icon.svg (currentColor, no knockout) doesn't; don't recolor the marks (https://brand.docusign.com/logo). Show Docusign in color.",
+      "monoTerms": "Docusign's logo guidelines: the one-color Nexus knocks out its center, as this icon.svg does; don't recolor the marks (https://brand.docusign.com/logo). Show Docusign in color.",
       "lockup": {
         "main": "docusign/logo.svg"
       },
@@ -941,7 +941,7 @@
         },
         "derived": "OpenMined, 2026-11-25: logo-dark.svg is the owner's full-color logo with its black wordmark set to white. Not an official file. (icon-color-dark.svg is official: the Nexus from Docusign's reversed logo.)"
       },
-      "notes": "icon-color = the Nexus mark, its three shapes taken unchanged from the owner's full-color logo; dark = the Nexus from Docusign's own reversed logo (official); icon.svg = the Nexus in currentColor. lockup = the full logo. Docusign's Nexus must always appear with the wordmark; the brand owner chose the Nexus as its icon on 2026-11-25 (for admin rows; it shows wherever the icon does), recorded here with the terms.",
+      "notes": "icon-color = the Nexus mark, its three shapes taken unchanged from the owner's full-color logo; dark = the Nexus from Docusign's own reversed logo (official); icon.svg = the Nexus in currentColor with its center knocked out, as Docusign's one-color Nexus is (its two outer shapes, unchanged; the brand owner's pick, 2026-11-29). lockup = the full logo. Docusign's Nexus must always appear with the wordmark; the brand owner chose the Nexus as its icon on 2026-11-25 (for admin rows; it shows wherever the icon does), recorded here with the terms.",
       "gaps": [
         "no official reversed file of the plain Docusign logo found (the reversed file found is the 'docusign IAM' product logo); logo-dark.svg is derived"
       ],
@@ -953,7 +953,7 @@
       "usage": "The Nexus is the icon, shown wherever the icon is shown, and the full logo is the lockup, by the brand owner's choice against the owner's rule (the icon \"must always appear together\" with the wordmark). Don't recolor the Nexus. Licence needed.",
       "sourceFiles": {
         "docusign/icon-color.svg": "https://cdn.prod.website-files.com/67d160f23e7ffa1df49339fc/67dcd2505ea595bc4b5d0bf3_logo-full-color.svg (the Nexus mark's three shapes)",
-        "docusign/icon.svg": "https://cdn.prod.website-files.com/67d160f23e7ffa1df49339fc/67dcd2505ea595bc4b5d0bf3_logo-full-color.svg (the Nexus mark, currentColor)",
+        "docusign/icon.svg": "https://cdn.prod.website-files.com/67d160f23e7ffa1df49339fc/67dcd2505ea595bc4b5d0bf3_logo-full-color.svg (the Nexus's two outer shapes, currentColor; center knocked out)",
         "docusign/icon-color-dark.svg": "https://cdn.prod.website-files.com/67d160f23e7ffa1df49339fc/67f6d6ec00573f1a4f6cd59b_2.svg (Docusign's reversed 'docusign IAM' logo; the Nexus mark's three shapes, official)",
         "docusign/logo.svg": "https://cdn.prod.website-files.com/67d160f23e7ffa1df49339fc/67dcd2505ea595bc4b5d0bf3_logo-full-color.svg",
         "docusign/logo-dark.svg": "https://cdn.prod.website-files.com/67d160f23e7ffa1df49339fc/67dcd2505ea595bc4b5d0bf3_logo-full-color.svg (wordmark set to white; derived)"
