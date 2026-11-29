@@ -487,8 +487,8 @@
       "checked": "2026-11-29",
       "version": "current brand (2022 rebrand), app icon per brand.zapier.com, 2026-11",
       "sourceFiles": {
-        "zapier/icon-color.svg": "https://brand.zapier.com (Logo page, \"App Icon.svg\": https://firebasestorage.googleapis.com/v0/b/standards-site-beta.appspot.com/o/documents%2F279072ea39f%2F8fc2c38ae5f%2FApp%20Icon.svg) (the 150px tile)",
-        "zapier/icon.svg": "https://brand.zapier.com (Logo page, \"App Icon.svg\": https://firebasestorage.googleapis.com/v0/b/standards-site-beta.appspot.com/o/documents%2F279072ea39f%2F8fc2c38ae5f%2FApp%20Icon.svg) (the 150px tile, currentColor, wordmark knocked out)"
+        "zapier/icon-color.svg": "https://brand.zapier.com/logo (Logo page, \"App Icon.svg\"; the download link carries a token, so the page is the reference) (the 150px tile)",
+        "zapier/icon.svg": "https://brand.zapier.com/logo (Logo page, \"App Icon.svg\"; the download link carries a token, so the page is the reference) (the 150px tile, currentColor, wordmark knocked out)"
       },
       "modeCheck": "A tile mark: the off-white wordmark sits inside the orange tile, so it reads against the tile in both modes."
     },
