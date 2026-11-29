@@ -1180,13 +1180,13 @@
       "name": "Microsoft Clarity",
       "trademark": "Microsoft Corporation",
       "source": "https://clarity.microsoft.com",
-      "brandColor": "#2A7BD3",
+      "brandColor": "#2672CD",
       "icon": "clarity/icon.svg",
       "iconColor": "clarity/icon-color.svg",
       "preferColor": true,
       "preferColorReason": "The one-color icon is the mark's outline only, a plain rounded triangle; the mark is its three blue facets. Show the color icon, with the name beside it.",
       "lockup": null,
-      "notes": "Microsoft publishes Clarity's icon only as a PNG: the 256px image in the favicon clarity.microsoft.com serves. No vector is on the site, in its scripts, on Microsoft Learn or in the microsoft/clarity repo (checked 2026-11-29), and the site's header shows the word \"Clarity\" as text. icon-color.svg is a vector redrawn by OpenMined from that PNG, by the brand owner's choice (Bennett Farkas, 2026-11-29): the outline fitted to the PNG's edges (a rounded triangle, corner radius 13.3 on a 256 grid; mean alpha difference 0.0013), the two facet lines from its color breaks (they meet the left edge 7/12 of the way down and the right edge 5/12), and each facet's gradients fitted to its pixels (rendered at 256px it differs from the PNG by 2.3/255 RMS inside the mark). icon.svg = the outline in currentColor. Replace both with Microsoft's own vector if it publishes one.",
+      "notes": "Microsoft publishes Clarity's icon only as a PNG: the 256px image in the favicon clarity.microsoft.com serves. No vector is on the site, in its scripts, on Microsoft Learn or in the microsoft/clarity repo (checked 2026-11-29), and the site's header shows the word \"Clarity\" as text. icon-color.svg is a vector redrawn by OpenMined from that PNG, by the brand owner's choice (Bennett Farkas, 2026-11-29): the outline fitted to the PNG's edges (a rounded triangle, corner radius 13.3 on a 256 grid; mean alpha difference 0.0013), the two facet lines from its color breaks (they meet the left edge 7/12 of the way down and the right edge 5/12), and each facet's gradients fitted to its pixels (rendered at 256px it differs from the PNG by 2.3/255 RMS inside the mark). icon.svg = the outline in currentColor. brandColor is sampled from the PNG: the median of the middle facet (the top facet's is #7FC0F3, the bottom's #1855B3). Replace both with Microsoft's own vector if it publishes one.",
       "gaps": [
         "no vector from Microsoft: icon-color.svg is OpenMined's redraw of the PNG favicon; replace it if Microsoft publishes one",
         "no lockup: the site shows the Microsoft logo with \"Clarity\" as text"
