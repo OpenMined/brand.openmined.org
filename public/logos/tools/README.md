@@ -59,6 +59,10 @@ How a page shows a flagged mark (for example, the color file in place of the one
 one) is proposed to the design lead and not yet a rule of the system: the Logos page's
 One color view still shows every mark in one color.
 
+Microsoft Clarity's icon is the one redraw in the set: Microsoft publishes it only as a PNG (its
+favicon), so OpenMined drew a vector fitted to it, by the brand owner's choice (2026-11-29). Its
+`notes` record how and how closely it matches; it's replaced if Microsoft publishes a vector.
+
 Greenhouse's 'g' and Docusign's Nexus are those brands' icons (color and one-color),
 shown wherever an icon is, by the brand owner's choice, against those owners' rule that
 the icon appears with the wordmark. AWS's Architecture Icons tile is its color icon, by the

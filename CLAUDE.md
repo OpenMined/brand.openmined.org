@@ -129,12 +129,13 @@ existing projects. The review rounds and page reviews were removed 2026-10-29; t
 
 ## Deploying
 
-Cloudflare Pages builds from this repository (Git integration; no deploy token in GitHub),
-running `npm ci && npm run build:pages`: `tokens:check`, `lint` and `build` → `dist/`, so a
-failing check stops the deploy (`lint.yml` runs the same checks and a production build on
-every pull request). Production changes only when `main` changes (a merged pull request, or
-a direct push by a design maintainer), on an explicit go. Every other branch, and every pull
-request from this repository, gets a preview at its own `*.pages.dev` address, built with
-drafts shown (`OMDS_DRAFTS=1`, as `npm run build:review`); `dependabot/*` branches and pull
-requests from forks get none. Previews aren't linked from the site, but anyone can open one:
-their addresses show on the pull requests' public checks.
+Cloudflare Pages builds from this repository (Git integration; no deploy token in GitHub).
+The build command is set in the Cloudflare Pages dashboard, not in this repository: it first
+scrubs the GitHub clone credential from the checkout, then runs
+`npm ci && npm run build:pages`: `tokens:check`, `lint` and `build` → `dist/`, so a failing
+check stops the deploy (`lint.yml` runs the same checks and a production build on every pull
+request). Production changes only when `main` changes (a merged pull request, or a direct
+push by a design maintainer), on an explicit go. Previews are off on purpose (since
+2026-11-29): a branch's `wrangler.toml` could defeat the scrub, so no branch or pull request
+gets a `*.pages.dev` preview. Check a change locally with `npm run build:review` (drafts
+shown, `OMDS_DRAFTS=1`).

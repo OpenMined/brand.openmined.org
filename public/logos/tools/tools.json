@@ -480,10 +480,17 @@
         "main": "zapier/logo.svg",
         "mono": "zapier/logo-mono.svg"
       },
-      "notes": "icon = the official post-2022 app badge (orange box + white wordmark — matches zapier.com favicon); icon-color in Zapier orange #FF4F00. lockup = the '_zapier' brandmark (orange underscore + near-black wordmark); mono = currentColor knockout.",
+      "notes": "icon = Zapier's app icon from its brand site (\"App Icon.svg\", an artboard of the icon at six sizes): the 150px master tile (orange #FF4F00, 27px corners, the off-white #FFFDF9 wordmark), its rect and seven paths copied unchanged. icon.svg = that tile in currentColor with the wordmark knocked out (one evenodd path). Replaces an earlier redrawn 24px badge. lockup = the '_zapier' brandmark (orange underscore + near-black wordmark); mono = currentColor knockout.",
       "license": "Per Zapier's brand guidelines (https://brand.zapier.com).",
       "usage": "The orange app icon or the lockup as supplied, per Zapier's brand guidelines. The wordmark doesn't read under about 32px: show the name beside it.",
-      "gaps": []
+      "gaps": [],
+      "checked": "2026-11-29",
+      "version": "current brand (2022 rebrand), app icon per brand.zapier.com, 2026-11",
+      "sourceFiles": {
+        "zapier/icon-color.svg": "https://brand.zapier.com/logo (Logo page, \"App Icon.svg\"; the download link carries a token, so the page is the reference) (the 150px tile)",
+        "zapier/icon.svg": "https://brand.zapier.com/logo (Logo page, \"App Icon.svg\"; the download link carries a token, so the page is the reference) (the 150px tile, currentColor, wordmark knocked out)"
+      },
+      "modeCheck": "A tile mark: the off-white wordmark sits inside the orange tile, so it reads against the tile in both modes."
     },
     "wordpress": {
       "name": "WordPress",
@@ -923,7 +930,7 @@
       "icon": "docusign/icon.svg",
       "iconColor": "docusign/icon-color.svg",
       "monoRestricted": true,
-      "monoTerms": "Docusign's logo guidelines: the one-color Nexus knocks out its center, which this icon.svg (currentColor, no knockout) doesn't; don't recolor the marks (https://brand.docusign.com/logo). Show Docusign in color.",
+      "monoTerms": "Docusign's logo guidelines: the one-color Nexus knocks out its center, as this icon.svg does; don't recolor the marks (https://brand.docusign.com/logo). Show Docusign in color.",
       "lockup": {
         "main": "docusign/logo.svg"
       },
@@ -934,7 +941,7 @@
         },
         "derived": "OpenMined, 2026-11-25: logo-dark.svg is the owner's full-color logo with its black wordmark set to white. Not an official file. (icon-color-dark.svg is official: the Nexus from Docusign's reversed logo.)"
       },
-      "notes": "icon-color = the Nexus mark, its three shapes taken unchanged from the owner's full-color logo; dark = the Nexus from Docusign's own reversed logo (official); icon.svg = the Nexus in currentColor. lockup = the full logo. Docusign's Nexus must always appear with the wordmark; the brand owner chose the Nexus as its icon on 2026-11-25 (for admin rows; it shows wherever the icon does), recorded here with the terms.",
+      "notes": "icon-color = the Nexus mark, its three shapes taken unchanged from the owner's full-color logo; dark = the Nexus from Docusign's own reversed logo (official); icon.svg = the Nexus in currentColor with its center knocked out, as Docusign's one-color Nexus is (its two outer shapes, unchanged; the brand owner's pick, 2026-11-29). lockup = the full logo. Docusign's Nexus must always appear with the wordmark; the brand owner chose the Nexus as its icon on 2026-11-25 (for admin rows; it shows wherever the icon does), recorded here with the terms.",
       "gaps": [
         "no official reversed file of the plain Docusign logo found (the reversed file found is the 'docusign IAM' product logo); logo-dark.svg is derived"
       ],
@@ -946,7 +953,7 @@
       "usage": "The Nexus is the icon, shown wherever the icon is shown, and the full logo is the lockup, by the brand owner's choice against the owner's rule (the icon \"must always appear together\" with the wordmark). Don't recolor the Nexus. Licence needed.",
       "sourceFiles": {
         "docusign/icon-color.svg": "https://cdn.prod.website-files.com/67d160f23e7ffa1df49339fc/67dcd2505ea595bc4b5d0bf3_logo-full-color.svg (the Nexus mark's three shapes)",
-        "docusign/icon.svg": "https://cdn.prod.website-files.com/67d160f23e7ffa1df49339fc/67dcd2505ea595bc4b5d0bf3_logo-full-color.svg (the Nexus mark, currentColor)",
+        "docusign/icon.svg": "https://cdn.prod.website-files.com/67d160f23e7ffa1df49339fc/67dcd2505ea595bc4b5d0bf3_logo-full-color.svg (the Nexus's two outer shapes, currentColor; center knocked out)",
         "docusign/icon-color-dark.svg": "https://cdn.prod.website-files.com/67d160f23e7ffa1df49339fc/67f6d6ec00573f1a4f6cd59b_2.svg (Docusign's reversed 'docusign IAM' logo; the Nexus mark's three shapes, official)",
         "docusign/logo.svg": "https://cdn.prod.website-files.com/67d160f23e7ffa1df49339fc/67dcd2505ea595bc4b5d0bf3_logo-full-color.svg",
         "docusign/logo-dark.svg": "https://cdn.prod.website-files.com/67d160f23e7ffa1df49339fc/67dcd2505ea595bc4b5d0bf3_logo-full-color.svg (wordmark set to white; derived)"
@@ -1119,6 +1126,80 @@
       "sourceFiles": {
         "youtube/icon-color.svg": "https://www.youtube.com/ (header logo, inline SVG; the icon's two paths)",
         "youtube/icon.svg": "https://www.youtube.com/ (header logo, inline SVG; the icon's two paths as one evenodd path, currentColor)"
+      }
+    },
+    "dataforseo": {
+      "name": "DataForSEO",
+      "trademark": "DataForSEO OU",
+      "source": "https://dataforseo.com",
+      "brandColor": "#29319A",
+      "icon": "dataforseo/icon.svg",
+      "iconColor": "dataforseo/icon-color.svg",
+      "notes": "The mark is the magnifier 'Q' in blue and yellow (since 2022; the green molecule mark in the 2016 logo is retired). DataForSEO publishes no brand kit, and dataforseo.com serves its logo and icon as PNGs; its docs site serves the full logo as SVG. icon-color = the mark cut out of that SVG: its paths and mask copied unchanged, viewBox set to a 30 x 30 square on the mark's centre. icon.svg = the same outline in currentColor. Checked against the 512px favicon dataforseo.com serves: 99.3% of pixels agree (the SVG's mark is 3.6% narrower than the favicon's circle; the edges otherwise match). The docs SVG's two colors (#29319A, #EFCF2F) differ slightly from the favicon's (#202D9E, #FBD000); the vector's are kept.",
+      "gaps": [
+        "no official light-mode lockup as SVG: the docs site's logo.svg has a white wordmark (for dark headers); the navy-wordmark logo is a PNG only (dataforseo.com/wp-content/uploads/2022/04/ukr-logo_429.png)"
+      ],
+      "lockup": null,
+      "checked": "2026-11-29",
+      "version": "current mark (magnifier 'Q', blue and yellow), 2026-11",
+      "license": "No published logo terms or brand kit (dataforseo.com/brand and /press-kit return 404). Its affiliate rules ask affiliates to \"Use the brand assets we provide without altering the logo\" (https://dataforseo.com/affiliate-program). Nominative use.",
+      "usage": "The color icon as supplied; one color where needed. No published terms for non-affiliates; nominative use.",
+      "sourceFiles": {
+        "dataforseo/icon-color.svg": "https://docs.dataforseo.com/v3/wp-content/themes/dataforseo/assets/img/logo.svg (the mark: its path, mask and masked fill)",
+        "dataforseo/icon.svg": "https://docs.dataforseo.com/v3/wp-content/themes/dataforseo/assets/img/logo.svg (the mark's outline, currentColor)"
+      },
+      "modeCheck": "A two-color mark split across its middle: on light the blue half carries it (the yellow is about 1.4:1 on white), on dark the yellow half does (the blue is about 1.4:1 on the highest raised surface). DataForSEO shows it the same way on white and on its navy header, and publishes no other version."
+    },
+    "gusto": {
+      "name": "Gusto",
+      "trademark": "Gusto, Inc.",
+      "source": "https://docs.gusto.com",
+      "brandColor": "#F45D48",
+      "icon": "gusto/icon.svg",
+      "iconColor": "gusto/icon-color.svg",
+      "lockup": {
+        "main": "gusto/logo.svg",
+        "mono": "gusto/logo-mono.svg"
+      },
+      "notes": "icon = Gusto's 'g' in guava (#F45D48), the favicon of Gusto's developer docs (docs.gusto.com); viewBox squared to 41 x 41 around the owner's 24.1 x 41 drawing, path unchanged. lockup = the guava 'gusto' wordmark from the same site's header; mono = currentColor. gusto.com returns 403 to automated requests, so its press page wasn't checked.",
+      "gaps": [
+        "gusto.com's press page and any brand kit not checked (403 to automated requests); confirm the files and terms there"
+      ],
+      "checked": "2026-11-29",
+      "version": "current on docs.gusto.com, 2026-11",
+      "license": "Trademark of Gusto, Inc. No logo terms found on docs.gusto.com; gusto.com's terms not checked (403 to automated requests). Nominative use.",
+      "usage": "The guava 'g' or wordmark as supplied; one color where needed. Terms not yet checked.",
+      "sourceFiles": {
+        "gusto/icon-color.svg": "https://files.readme.io/c9607aa-gusto-favicon.svg",
+        "gusto/icon.svg": "https://files.readme.io/c9607aa-gusto-favicon.svg (currentColor)",
+        "gusto/logo.svg": "https://files.readme.io/000ba2a-gusto-logo.svg",
+        "gusto/logo-mono.svg": "https://files.readme.io/000ba2a-gusto-logo.svg (currentColor)"
+      }
+    },
+    "clarity": {
+      "name": "Microsoft Clarity",
+      "trademark": "Microsoft Corporation",
+      "source": "https://clarity.microsoft.com",
+      "brandColor": "#2672CD",
+      "icon": "clarity/icon.svg",
+      "iconColor": "clarity/icon-color.svg",
+      "preferColor": true,
+      "preferColorReason": "The one-color icon is the mark's outline only, a plain rounded triangle; the mark is its three blue facets. Show the color icon, with the name beside it.",
+      "lockup": null,
+      "notes": "Microsoft publishes Clarity's icon only as a PNG: the 256px image in the favicon clarity.microsoft.com serves. No vector is on the site, in its scripts, on Microsoft Learn or in the microsoft/clarity repo (checked 2026-11-29), and the site's header shows the word \"Clarity\" as text. icon-color.svg is a vector redrawn by OpenMined from that PNG, by the brand owner's choice (Bennett Farkas, 2026-11-29): the outline fitted to the PNG's edges (a rounded triangle, corner radius 13.3 on a 256 grid; mean alpha difference 0.0013), the two facet lines from its color breaks (they meet the left edge 7/12 of the way down and the right edge 5/12), and each facet's gradients fitted to its pixels (rendered at 256px it differs from the PNG by 2.3/255 RMS inside the mark). icon.svg = the outline in currentColor. brandColor is sampled from the PNG: the median of the middle facet (the top facet's is #7FC0F3, the bottom's #1855B3). Replace both with Microsoft's own vector if it publishes one.",
+      "gaps": [
+        "no vector from Microsoft: icon-color.svg is OpenMined's redraw of the PNG favicon; replace it if Microsoft publishes one",
+        "no lockup: the site shows the Microsoft logo with \"Clarity\" as text"
+      ],
+      "checked": "2026-11-29",
+      "version": "current icon on clarity.microsoft.com (favicon), 2026-11",
+      "license": "Microsoft's trademark guidelines: product icons \"can never be used without an express license\" (https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks).",
+      "permissionNeeded": true,
+      "permissionTerms": "Microsoft's product icons \"can never be used without an express license\"; the icon here is also OpenMined's redraw, not Microsoft's file.",
+      "usage": "The color icon with the name beside it, by the brand owner's choice (2026-11-29), against Microsoft's rule that product icons need an express license. A redraw: replace it with Microsoft's file if one is published. Whether to ask Microsoft is the brand owner's decision.",
+      "sourceFiles": {
+        "clarity/icon-color.svg": "https://claritystatic.azureedge.net/images/logo.ico (the 256px PNG inside it; redrawn as a vector by OpenMined, 2026-11-29)",
+        "clarity/icon.svg": "https://claritystatic.azureedge.net/images/logo.ico (the outline of the redraw, currentColor)"
       }
     }
   }
