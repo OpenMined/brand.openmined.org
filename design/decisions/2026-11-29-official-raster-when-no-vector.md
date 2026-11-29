@@ -7,12 +7,13 @@ date: 2026-11-29
 tags: [logos]
 ---
 
-**Context.** Every tool mark today is an SVG, sanitized, with a one-color `icon.svg` and usually a color file (`public/logos/tools/README.md`). Some tools OpenMined uses publish no vector at all. DataForSEO is the case that prompted this.
-- dataforseo.com serves its logo and icon as PNGs only: the 512px favicon (`/wp-content/uploads/2022/04/cropped-favicon_512-1-*.png`) and the header logo (`ukr-logo_429.png`).
-- It has no brand or press-kit page: `/brand` and `/press-kit` return 404 (checked 2026-11-25 and 2026-11-29).
-- admin.openmined.org lists DataForSEO among the platforms OpenMined uses, with an empty tile where the icon goes.
+**Context.** Every tool mark today is an SVG, sanitized, with a one-color `icon.svg` and usually a color file (`public/logos/tools/README.md`). Some tools OpenMined uses publish no vector at all. Microsoft Clarity is the case today.
+- Microsoft serves Clarity's icon (a faceted blue triangle) only as a PNG: the 256px image inside its favicon (`https://claritystatic.azureedge.net/images/logo.ico`, checked 2026-11-29).
+- clarity.microsoft.com's header shows the Microsoft logo and the word "Clarity" as text. There's no SVG of the mark on the site or in its JS bundles, on Microsoft Learn, or in the `microsoft/clarity` repo.
+- Microsoft's trademark guidelines say its product icons "can never be used without an express license", so Clarity would also be `permissionNeeded`.
+- admin.openmined.org lists Clarity among the platforms OpenMined uses, with an empty tile where the icon goes.
 
-Gusto and Microsoft Clarity also have no mark in the set. Their vectors may exist behind a bot challenge or a sign-in, so they wait on a browser download first, and this rule isn't about them yet.
+DataForSEO prompted this record first, but it turned out to have a vector: its docs site serves the logo as SVG, and its icon was cut from that (brand PR #66).
 
 **Decision.** Proposed; awaiting the design lead.
 - **When the owner publishes no vector, the icon may be the owner's own PNG.** That's the largest app icon or favicon it serves, or one from its press kit, stored as `icon.png` exactly as downloaded (metadata stripped). It is never traced, redrawn or recolored: a vector we drew would be our drawing presented as the owner's mark.
@@ -24,12 +25,12 @@ Gusto and Microsoft Clarity also have no mark in the set. Their vectors may exis
 - **Revisit each one** whenever the owner's site changes, since a vector, once published, replaces the PNG.
 
 **Alternatives.**
-- No icon until the owner publishes a vector: honest, but leaves a gap in every list for as long as the owner never does. That's DataForSEO's state today.
+- No icon until the owner publishes a vector: honest, but leaves a gap in every list for as long as the owner never does. That's Clarity's state today.
 - Trace or redraw the PNG as a vector: refused. It would put our drawing out as the owner's mark, and the set's rule is that every mark comes from the owner's own files.
 - A generic placeholder (initials, a neutral glyph): possible on top, for brands with no file at all, but it isn't the owner's mark.
 
 **Consequences.**
-- DataForSEO gets its own icon in admin and on the Logos page, as a PNG.
+- Clarity gets its own icon in admin and on the Logos page, as a PNG (with its permission flag).
 - `ToolLogo.astro`, the Logos page, `check-tools.mjs` and admin's seed (`generate.mjs`) each learn one more case: a PNG with no SVG.
 - The set stays all-official: every file is the owner's own.
 
