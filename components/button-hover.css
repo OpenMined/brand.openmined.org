@@ -92,6 +92,8 @@
 .btn-icon-glow { z-index: -1; filter: blur(6px); }
 :is(.btn-icon-glow, .btn-icon-tone) > svg { width: 20px; height: 20px; }
 :is(.btn-icon-glow, .btn-icon-tone) :is(path, circle, rect, line, polyline, polygon, ellipse) { stroke: var(--btn-tone); }
+/* A solid icon (a tool mark: fill="currentColor", no stroke) takes the two-tone as its fill, not an outline. */
+:is(.btn-icon-glow, .btn-icon-tone) > svg[fill="currentColor"] :is(path, circle, rect, line, polyline, polygon, ellipse) { fill: var(--btn-tone); stroke: none; }
 .btn--icon.has-tone:is(:hover, :focus-visible):not([data-interaction="minimal"] *) > svg { opacity: 0; transition-duration: var(--duration-fast); }
 .btn--icon.has-tone:is(:hover, :focus-visible):not([data-interaction="minimal"] *) .btn-icon-tone { opacity: 1; transition-duration: var(--duration-fast); }
 .btn--icon.has-tone:is(:hover, :focus-visible):not([data-interaction="minimal"] *) .btn-icon-glow { opacity: 0.25; transition-duration: var(--duration-fast); }
