@@ -5,7 +5,7 @@ description: "Pages and sections on the web. Everything the system has applies: 
 status: released
 level: covered
 order: 1
-updated: 2026-11-06
+updated: 2026-11-30
 start:
   - label: The whole system, one stylesheet
     href: /omds.css
@@ -26,6 +26,7 @@ guidance:
   - guidelines/one-solid-button
   - guidelines/outlines-are-lines
   - guidelines/sections-arent-tinted
+  - guidelines/section-dividers-only-where-needed
   - guidelines/controls-on-a-raised-surface
   - guidelines/avoid-ai-design-trends
   - guidelines/eyebrows-take-the-eyebrow-style
