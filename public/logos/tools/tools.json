@@ -56,10 +56,12 @@
         "google/products/analytics.svg": "https://www.gstatic.com/images/branding/productlogos/google_analytics/v6/192px.svg",
         "google/products/cloud.svg": "https://www.gstatic.com/images/branding/productlogos/google_cloud/v8/192px.svg (its full-canvas clip, a no-op, dropped)",
         "google/products/search-console.svg": "https://www.gstatic.com/images/branding/productlogos/search_console/v1/192px.svg",
-        "google/products/ads.svg": "https://www.gstatic.com/images/branding/productlogos/ads/v5/192px.svg"
+        "google/products/ads.svg": "https://www.gstatic.com/images/branding/productlogos/ads/v5/192px.svg",
+        "google/products/voice.svg": "https://storage.googleapis.com/gweb-workspace-assets/uploads/7uffzv9dk4sn-31S2EKRQqmUqkgl0gkxZVf-4450e4553ca46758327ea0818f281636-voice.optimized.svg (workspace.google.com/products/voice; its full-canvas clip, a no-op, dropped)",
+        "google/products/colab.svg": "https://colab.research.google.com/assets/colab-badge.svg (the logo's five paths from the badge's inner svg; viewBox squared on them)"
       },
       "products": {
-        "_comment": "Google product icons. COLOR-ONLY by Google's guidelines (no monochrome or recolored product icons), so no 1-color variant. Analytics, Cloud, Search Console and Ads are the files Google serves (gstatic productlogos, 2026-11-25); the Workspace icons are the official 2020-generation artwork (Wikimedia Commons). Each keeps its intrinsic aspect ratio. <product>.svg = vector; <product>.png = 512px raster (for Notion/doc icons via link). Used nominatively to identify the product; never imply endorsement; never recolor.",
+        "_comment": "Google product icons. COLOR-ONLY by Google's guidelines (no monochrome or recolored product icons), so no 1-color variant. Analytics, Cloud, Search Console and Ads are the files Google serves (gstatic productlogos, 2026-11-25); the Workspace icons are the official 2020-generation artwork (Wikimedia Commons). Each keeps its intrinsic aspect ratio. <product>.svg = vector; <product>.png = 512px raster (for Notion/doc icons via link). Used nominatively to identify the product; never imply endorsement; never recolor. Voice is Google's current (2026-generation) icon, the vector on its Workspace product page (2026-12-01); Colab is the vector inside Google's own 'Open in Colab' badge (colab.research.google.com/assets/colab-badge.svg), viewBox squared.",
         "dir": "google/products",
         "items": [
           "gmail",
@@ -77,7 +79,9 @@
           "analytics",
           "cloud",
           "search-console",
-          "ads"
+          "ads",
+          "voice",
+          "colab"
         ]
       },
       "gaps": [],
@@ -1198,6 +1202,532 @@
       "sourceFiles": {
         "clarity/icon-color.svg": "https://claritystatic.azureedge.net/images/logo.ico (the 256px PNG inside it; redrawn as a vector by OpenMined, 2026-11-29)",
         "clarity/icon.svg": "https://claritystatic.azureedge.net/images/logo.ico (the outline of the redraw, currentColor)"
+      }
+    },
+    "openai": {
+      "name": "OpenAI",
+      "trademark": "OpenAI",
+      "source": "https://openai.com/brand/",
+      "icon": "openai/icon.svg",
+      "lockup": {
+        "wordmark": "openai/wordmark.svg",
+        "wordmark-mono": "openai/wordmark-mono.svg"
+      },
+      "dark": {
+        "lockup": {
+          "wordmark": "openai/wordmark-dark.svg"
+        }
+      },
+      "monoRestricted": true,
+      "monoTerms": "OpenAI's brand page: the Blossom and wordmark in black or white only (\"DON'T add any colors to the Blossom\"; \"DON'T use any unapproved variations\"). icon.svg (currentColor) must render black or white.",
+      "permissionNeeded": true,
+      "permissionTerms": "\"By using our logos, you agree to our Marks usage terms\"; \"Use the logo only when it directly relates to OpenAI services\"; OpenAI \"may terminate permission to use our Marks at any time\"; permission requests to partnercomms@openai.com (https://openai.com/brand/).",
+      "notes": "Monochrome by design: the kit supplies the Blossom and the wordmark in black and white only, and no lockup (\"Our primary wordmark ... should NOT be used with the Blossom\"). icon.svg = the kit's black Blossom in currentColor, its 716 artboard cropped to the Blossom's bounds (the drawing is unchanged). wordmark = the kit's black wordmark; dark = its white one; wordmark-mono = currentColor.",
+      "gaps": [],
+      "checked": "2026-12-01",
+      "version": "current Blossom and OpenAI Sans wordmark (brand page kit, 2026-12)",
+      "license": "Trademark of OpenAI. Use per OpenAI's brand guidelines and Marks usage terms; use the logo exactly as provided and only where it relates to OpenAI services (https://openai.com/brand/).",
+      "usage": "The Blossom in black or white (icon.svg in currentColor), and the wordmark on its own, never beside the Blossom. Nominative: naming OpenAI as a service we use.",
+      "sourceFiles": {
+        "openai/icon.svg": "https://cdn.openai.com/brand/openai-logos.zip → OpenAI-logos/SVGs/OAI_OpenAI-Blossom_Black.svg (currentColor; artboard cropped to the Blossom)",
+        "openai/wordmark.svg": "https://cdn.openai.com/brand/openai-logos.zip → OpenAI-logos/SVGs/OAI_OpenAI_Wordmark_Black.svg",
+        "openai/wordmark-dark.svg": "https://cdn.openai.com/brand/openai-logos.zip → OpenAI-logos/SVGs/OAI_OpenAI_Wordmark_White.svg",
+        "openai/wordmark-mono.svg": "https://cdn.openai.com/brand/openai-logos.zip → OpenAI-logos/SVGs/OAI_OpenAI_Wordmark_Black.svg (currentColor)"
+      }
+    },
+    "quickbooks": {
+      "name": "QuickBooks",
+      "trademark": "Intuit Inc. (QuickBooks)",
+      "source": "https://www.intuit.com/company/press-room/logos/",
+      "brandColor": "#2CA01C",
+      "icon": "quickbooks/icon.svg",
+      "iconColor": "quickbooks/icon-color.svg",
+      "lockup": {
+        "main": "quickbooks/logo.svg"
+      },
+      "monoRestricted": true,
+      "monoTerms": "Intuit: \"you agree not to alter the Intuit logo in any way\" (press room); \"modification of any of Intuit's logo marks without Intuit's express permission\" is prohibited (https://www.intuit.com/legal/trademark/). Its partner guide also says \"Don't use the round QuickBooks symbol by itself.\" icon.svg (currentColor) follows the set's one-color convention; whether the ball is shown alone is the brand owner's decision.",
+      "permissionNeeded": true,
+      "permissionTerms": "Press-room logos are \"For editorial use only\"; any other use of \"any Intuit-owned product logos ... is strictly not permitted without a written license from Intuit\" (https://www.intuit.com/legal/trademark/).",
+      "notes": "The QuickBooks product mark, not Intuit's corporate mark (Intuit's press room separates them). icon-color = the green #2CA01C ball with the white 'qb', the vector quickbooks.intuit.com serves in its header (a data URI). icon.svg = that ball in currentColor with the 'qb' knocked out (one evenodd path; the ball, a rect with corners at half its side, written as the same circle). lockup = the press room's 'quickbooks signature' (ball + wordmark, the current 'tally' type, ink #0D0031) for light backgrounds; the Intuit-endorsed stacked lockup isn't used.",
+      "gaps": [
+        "no dark-background lockup in vector: the press room serves only the light one; the reversed lockup in Intuit's Sep 2025 partner guide is a PNG of the earlier (pre-tally) lockup",
+        "the one-color footer lockup on quickbooks.intuit.com (/oidam/intuit/ic/en_us/logos/gwp-footer/qb-logo-dark.svg) couldn't be fetched (Akamai blocks automated requests)"
+      ],
+      "checked": "2026-12-01",
+      "version": "the 'tally' signature (after Intuit's Sep 2025 partner guide; date not found)",
+      "license": "Trademark of Intuit Inc. Press-room logos are for editorial use only and may not be altered; other uses need a written license from Intuit (https://www.intuit.com/legal/trademark/).",
+      "usage": "The ball and the signature as supplied. Intuit asks that the round symbol not be used alone and licenses logos for editorial use only: naming QuickBooks in an internal tool is nominative, but anything published needs Intuit's licence.",
+      "sourceFiles": {
+        "quickbooks/icon-color.svg": "https://quickbooks.intuit.com/ (the header logo, an <img alt=\"QuickBooks\"> data URI)",
+        "quickbooks/icon.svg": "https://quickbooks.intuit.com/ (the header logo, currentColor, qb knocked out)",
+        "quickbooks/logo.svg": "https://digitalasset.intuit.com/render/content/dam/intuit/ic/en_us/logos/quickbooks-signature-light-tally-logo-icom.svg"
+      }
+    },
+    "gather": {
+      "name": "Gather",
+      "trademark": "Gather Presence, Inc.",
+      "source": "https://support.gather.town/hc/en-us/articles/17195084270356",
+      "icon": "gather/icon.svg",
+      "lockup": {
+        "main": "gather/logo.svg",
+        "mono": "gather/logo-mono.svg"
+      },
+      "dark": {
+        "lockup": {
+          "main": "gather/logo-dark.svg"
+        }
+      },
+      "notes": "Monochrome: Gather's brand-assets zip (linked from its help center, files dated 2023-02-10) holds the lockup in black and white only. The lockup is one path; icon.svg = its symbol subpaths (the first and the last twelve, everything left of the wordmark) in currentColor, viewBox squared on the symbol. The geometry is unchanged. lockup = the kit's black logo; dark = its white one; mono = currentColor.",
+      "gaps": [
+        "no icon-only file: icon.svg is the symbol taken out of the kit's lockup",
+        "no brand-color logo; the site header draws the lockup in #292D4C"
+      ],
+      "checked": "2026-12-01",
+      "version": "kit logo files dated 2023-02-10, still the site header mark 2026-12",
+      "license": "Trademark of Gather. No logo terms found (help center or terms of service); the kit is offered for introducing Gather to your team. Nominative use.",
+      "usage": "The lockup in black or white, or the symbol in one color. No published terms; nominative use.",
+      "sourceFiles": {
+        "gather/icon.svg": "https://9420218.fs1.hubspotusercontent-na1.net/hubfs/9420218/Gather_Brand_Assets.zip → Gather Brand Assets/Gather Logos/Gather-Logo-Black.svg (the symbol subpaths, currentColor)",
+        "gather/logo.svg": "https://9420218.fs1.hubspotusercontent-na1.net/hubfs/9420218/Gather_Brand_Assets.zip → Gather Brand Assets/Gather Logos/Gather-Logo-Black.svg",
+        "gather/logo-dark.svg": "https://9420218.fs1.hubspotusercontent-na1.net/hubfs/9420218/Gather_Brand_Assets.zip → Gather Brand Assets/Gather Logos/Gather-Logo-White.svg",
+        "gather/logo-mono.svg": "https://9420218.fs1.hubspotusercontent-na1.net/hubfs/9420218/Gather_Brand_Assets.zip → Gather Brand Assets/Gather Logos/Gather-Logo-Black.svg (currentColor)"
+      }
+    },
+    "namespace": {
+      "name": "Namespace",
+      "trademark": "Namespace Labs, Inc.",
+      "source": "https://namespace.so",
+      "brandColor": "#1C32FF",
+      "icon": "namespace/icon.svg",
+      "iconColor": "namespace/icon-color.svg",
+      "lockup": {
+        "main": "namespace/logo.svg",
+        "mono": "namespace/logo-mono.svg"
+      },
+      "dark": {
+        "lockup": {
+          "main": "namespace/logo-dark.svg"
+        }
+      },
+      "notes": "Namespace publishes no brand kit; every file is one it serves. icon-color = the blue #1C32FF circle with the 'N_' knocked out by a mask, the inline SVG in namespace.so's header. icon.svg = its favicon.svg (the same mark drawn on a 160 canvas, white 'N_') in currentColor with the 'N_' knocked out (one evenodd path). lockup = the docs site's light and dark logos (namespace.so/docs). mono = the currentColor lockup in namespace.so's hero, its masked circle in currentColor like the rest of the file (the site paints it white for a dark section).",
+      "gaps": [
+        "no brand kit or logo terms published (namespace.so/brand, /press, /media-kit return 404)"
+      ],
+      "checked": "2026-12-01",
+      "version": "current site mark, 2026-12",
+      "license": "Trademark of Namespace. No logo terms found; nominative use.",
+      "usage": "The blue circle or the lockup as served on namespace.so; one color where needed. No published terms; nominative use.",
+      "sourceFiles": {
+        "namespace/icon-color.svg": "https://namespace.so/ (the header logo, inline SVG)",
+        "namespace/icon.svg": "https://namespace.so/favicon.svg (currentColor, N_ knocked out)",
+        "namespace/logo.svg": "https://mintcdn.com/namespace-labs/qJGgMfy2GtyyZNVM/logo-light.svg (namespace.so/docs header)",
+        "namespace/logo-dark.svg": "https://mintcdn.com/namespace-labs/QoZ0_Df8X5n4pIH_/logo-dark.svg (namespace.so/docs header, dark mode)",
+        "namespace/logo-mono.svg": "https://namespace.so/ (the hero lockup, inline SVG in currentColor)"
+      }
+    },
+    "huggingface": {
+      "name": "Hugging Face",
+      "trademark": "Hugging Face, Inc.",
+      "source": "https://huggingface.co/brand",
+      "brandColor": "#FFD21E",
+      "icon": "huggingface/icon.svg",
+      "iconColor": "huggingface/icon-color.svg",
+      "lockup": {
+        "main": "huggingface/logo.svg"
+      },
+      "dark": {
+        "lockup": {
+          "main": "huggingface/logo-dark.svg"
+        }
+      },
+      "notes": "icon-color = the hugging-face emoji from the brand page's asset dataset (hf-logo.svg). icon.svg = the dataset's own monochrome logo in currentColor. lockup = the dataset's logo with title (wordmark #000B1B); dark = the white-title logo from the brand page's linked 'Huggiverse' asset Space, its drop shadow dropped (the allowlist takes no shadow filter; the light lockup has none).",
+      "gaps": [
+        "the dark lockup comes from the Huggiverse Space the brand page links to, not from the brand-assets dataset itself"
+      ],
+      "checked": "2026-12-01",
+      "version": "brand-assets dataset, last modified 2026-03-11",
+      "license": "Trademark of Hugging Face. The brand page offers its assets \"to use in your projects\"; no usage rules published (https://huggingface.co/brand). Nominative use.",
+      "usage": "The emoji or the lockup as supplied; the owner's monochrome logo where one color is needed.",
+      "sourceFiles": {
+        "huggingface/icon-color.svg": "https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg",
+        "huggingface/icon.svg": "https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo-monochrome.svg (currentColor)",
+        "huggingface/logo.svg": "https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo-with-title.svg",
+        "huggingface/logo-dark.svg": "https://chunte-hfba.static.hf.space/images/Brand%20Logos/hf-logo-with-white-title.svg (drop shadow dropped)"
+      },
+      "modeCheck": "A multi-color face: on light the orange (#FF9D00) hands and outline and the dark eyes carry it (the yellow is about 1.3:1 on white); on dark the yellow face carries it, and the dark eyes and mouth sit inside it. Hugging Face shows the same file on both."
+    },
+    "sendgrid": {
+      "name": "SendGrid",
+      "trademark": "Twilio Inc. (SendGrid)",
+      "source": "https://www.twilio.com/en-us/legal/trademark",
+      "brandColor": "#EF373C",
+      "icon": "sendgrid/icon.svg",
+      "iconColor": "sendgrid/icon-color.svg",
+      "lockup": {
+        "main": "sendgrid/logo.svg"
+      },
+      "monoRestricted": true,
+      "monoTerms": "Twilio's trademark guidelines: \"Don't abbreviate, translate, misspell, alter, or otherwise modify Twilio Trademarks\" (https://www.twilio.com/en-us/legal/trademark). icon.svg (currentColor) follows the set's one-color convention.",
+      "permissionNeeded": true,
+      "permissionTerms": "\"Most uses of Twilio Trademarks will require our express written permission ... However, you may make limited use of Twilio Trademarks in plain text to refer to Twilio\" (https://www.twilio.com/en-us/legal/trademark).",
+      "notes": "SendGrid in Twilio's 2025 brand: the Twilio red bug with 'twilio' over 'SendGrid'. lockup = sg-twilio-logo-2025.svg, the file SendGrid's own login and web apps load (bug #EF373C, ink #000434), its invisible artboard rect dropped. icon-color = the bug cut out of that lockup (its paths unchanged, viewBox squared on the bug): SendGrid's current identity uses the Twilio bug as its symbol, and the earlier blue grid mark is retired. icon.svg = the bug in currentColor.",
+      "gaps": [
+        "Twilio's brand portal (library.twilio.com) needs a Twilio staff login: no kit files, no dark-background lockup and no icon-only SendGrid file were reachable",
+        "the icon is the Twilio bug taken out of the SendGrid lockup; confirm with Twilio's kit that this is how SendGrid is shown as an icon"
+      ],
+      "checked": "2026-12-01",
+      "version": "sg-twilio-logo-2025 (Twilio rebrand, 2025-04-30)",
+      "license": "Trademark of Twilio Inc. Logo use needs Twilio's express written permission beyond plain-text references (https://www.twilio.com/en-us/legal/trademark).",
+      "usage": "The lockup as supplied; the bug as the icon. Twilio requires written permission for logo use beyond plain-text references, so name SendGrid in text wherever the mark isn't essential.",
+      "sourceFiles": {
+        "sendgrid/logo.svg": "https://uiux-assets.sendgrid.com/logo/sg-twilio-logo-2025.svg (loaded by login.sendgrid.com and app.sendgrid.com)",
+        "sendgrid/icon-color.svg": "https://uiux-assets.sendgrid.com/logo/sg-twilio-logo-2025.svg (the bug paths)",
+        "sendgrid/icon.svg": "https://uiux-assets.sendgrid.com/logo/sg-twilio-logo-2025.svg (the bug paths, currentColor)"
+      }
+    },
+    "humaninterest": {
+      "name": "Human Interest",
+      "trademark": "Human Interest Inc.",
+      "source": "https://humaninterest.com",
+      "brandColor": "#01B7AA",
+      "icon": "humaninterest/icon.svg",
+      "iconColor": "humaninterest/icon-color.svg",
+      "lockup": {
+        "main": "humaninterest/logo.svg",
+        "mono": "humaninterest/logo-mono.svg"
+      },
+      "dark": {
+        "iconColor": "humaninterest/icon-color-dark.svg",
+        "lockup": {
+          "main": "humaninterest/logo-dark.svg"
+        },
+        "derived": "Made by OpenMined: the navy #012340 set to white, the teal kept. Human Interest publishes no dark-background version."
+      },
+      "notes": "The 'beacon' symbol (since the 2021-04-20 rebrand) and wordmark, navy #012340 and teal #01B7AA. Human Interest publishes no brand kit; icon-color = the beacon its site header serves (humaninterest.com and its pressroom, the same file), viewBox squared. icon.svg = the beacon's two shapes in currentColor. lockup = the pressroom header's desktop logo; mono = currentColor. The homepage's desktop logo draws in slightly different values (#022A4D, #14B5AB); the pressroom's, which match the icon, are kept.",
+      "gaps": [
+        "no brand kit, press logos or logo terms published (humaninterest.com/brand, /press-kit, /media-kit return 404)",
+        "no dark-background files: dark is derived (navy set to white)"
+      ],
+      "checked": "2026-12-01",
+      "version": "the 'beacon' brand, introduced 2021-04-20",
+      "license": "Trademark of Human Interest. No logo terms found; nominative use.",
+      "usage": "The beacon or the lockup as served on humaninterest.com; one color where needed. No published terms; nominative use.",
+      "sourceFiles": {
+        "humaninterest/icon-color.svg": "https://hi-builder.imgix.net/assets%2Fe2719c23b0574124be5a7ea31e5b5e3b%2F01b62e0eaf894fee9af5e7a10329a12c (humaninterest.com header, mobile logo)",
+        "humaninterest/icon-color-dark.svg": "https://hi-builder.imgix.net/assets%2Fe2719c23b0574124be5a7ea31e5b5e3b%2F01b62e0eaf894fee9af5e7a10329a12c (navy set to white)",
+        "humaninterest/icon.svg": "https://hi-builder.imgix.net/assets%2Fe2719c23b0574124be5a7ea31e5b5e3b%2F01b62e0eaf894fee9af5e7a10329a12c (currentColor)",
+        "humaninterest/logo.svg": "https://hi-builder.imgix.net/assets%2Fe2719c23b0574124be5a7ea31e5b5e3b%2F8e6a0d926d8442e8a1525688d3397850 (pressroom header, desktop logo)",
+        "humaninterest/logo-dark.svg": "https://hi-builder.imgix.net/assets%2Fe2719c23b0574124be5a7ea31e5b5e3b%2F8e6a0d926d8442e8a1525688d3397850 (navy set to white)",
+        "humaninterest/logo-mono.svg": "https://hi-builder.imgix.net/assets%2Fe2719c23b0574124be5a7ea31e5b5e3b%2F8e6a0d926d8442e8a1525688d3397850 (currentColor)"
+      }
+    },
+    "calendly": {
+      "name": "Calendly",
+      "trademark": "Calendly LLC",
+      "source": "https://calendly.com",
+      "brandColor": "#4793EB",
+      "icon": "calendly/icon.svg",
+      "iconColor": "calendly/icon-color.svg",
+      "lockup": {
+        "wordmark": "calendly/wordmark.svg",
+        "wordmark-mono": "calendly/wordmark-mono.svg"
+      },
+      "dark": {
+        "lockup": {
+          "wordmark": "calendly/wordmark-dark.svg"
+        }
+      },
+      "notes": "Calendly's identity of 2026-08-19 (by Smith & Diction): the white 'C' ripple on a blue gradient tile (#6AB0FF to #4793EB), and a new wordmark. Calendly publishes no brand kit; every file is one calendly.com serves. icon-color = the header's icon (inline SVG; the same drawing as /media/favicon/icon.svg). icon.svg = that tile in currentColor with the 'C' knocked out (one evenodd path). wordmark = the header's wordmark (#0B0D0F); dark = the footer's white one; mono = currentColor. The site sets icon and wordmark side by side; there is no lockup file.",
+      "gaps": [
+        "no brand kit or press logos published (calendly.com/brand, /media-kit, /newsroom/media-kit return 404)",
+        "no lockup file: the site places the icon and the wordmark side by side"
+      ],
+      "checked": "2026-12-01",
+      "version": "2026-08-19 identity (Smith & Diction)",
+      "license": "Trademark of Calendly. No logo terms published; its customer terms grant no right to use its marks (https://calendly.com/legal/customer-terms-conditions). Nominative use.",
+      "usage": "The tile or the wordmark as served on calendly.com; one color where needed. No published terms; nominative use.",
+      "sourceFiles": {
+        "calendly/icon-color.svg": "https://calendly.com/ (the header icon, inline SVG)",
+        "calendly/icon.svg": "https://calendly.com/ (the header icon, currentColor, C knocked out)",
+        "calendly/wordmark.svg": "https://calendly.com/ (the header wordmark, inline SVG)",
+        "calendly/wordmark-dark.svg": "https://calendly.com/ (the footer wordmark, inline SVG, white)",
+        "calendly/wordmark-mono.svg": "https://calendly.com/ (the header wordmark, currentColor)"
+      },
+      "modeCheck": "A tile mark: the white 'C' sits inside the blue tile, so it reads against the tile in both modes."
+    },
+    "canva": {
+      "name": "Canva",
+      "trademark": "Canva Pty Ltd",
+      "source": "https://www.canva.dev/docs/apps/rest-apis/brand-guidelines/",
+      "brandColor": "#7D2AE7",
+      "icon": "canva/icon.svg",
+      "iconColor": "canva/icon-color.svg",
+      "lockup": {
+        "wordmark": "canva/wordmark.svg"
+      },
+      "monoRestricted": true,
+      "monoTerms": "Canva's developer brand guidelines: \"DON'T alter the Canva logo colors to match your branding, or for any other reason\"; \"DON'T use any version of the logo that hasn't been approved in these guidelines\" (no one-color version is offered). icon.svg (currentColor) follows the set's one-color convention.",
+      "permissionNeeded": true,
+      "permissionTerms": "The logo is offered for Canva app integrations: \"Don't use the Canva logo for your company's identity, or for other uses that aren't directly related to your app\"; \"DON'T combine the Canva logo with other logos or brands without explicit permission from Canva\" (https://www.canva.dev/docs/apps/rest-apis/brand-guidelines/).",
+      "notes": "The 2024 'Brand Glow Up' mark: a turquoise-to-purple gradient (#00C4CC, #7D2AE7, #6420FF). Files from the Canva developers' logo zip (dated 2024-09-16). icon-color = the zip's icon logo (the gradient circle, white 'C'). icon.svg = that circle in currentColor with the 'C' knocked out (one evenodd path). wordmark = the zip's script logo in the gradient. Canva offers no lockup, no white wordmark and no one-color files; canva.com's newsroom returns 403 to automated requests.",
+      "gaps": [
+        "no dark-background or one-color logo offered; canva.com's newsroom not checked (403 to automated requests)"
+      ],
+      "checked": "2026-12-01",
+      "version": "2024 'Brand Glow Up' (developer logo zip 2024-09-16)",
+      "license": "Trademark of Canva. The developer brand guidelines allow the logo only in the approved ways they describe, for Canva app integrations (https://www.canva.dev/docs/apps/rest-apis/brand-guidelines/).",
+      "usage": "The gradient icon below 50px, the script logo above, as supplied and never recolored. Canva's guidelines cover app integrations; showing it beside other marks needs Canva's permission.",
+      "sourceFiles": {
+        "canva/icon-color.svg": "https://www.canva.dev/assets/connect/Canva-logos.zip → Canva logos/svg/Canva Icon logo.svg",
+        "canva/icon.svg": "https://www.canva.dev/assets/connect/Canva-logos.zip → Canva logos/svg/Canva Icon logo.svg (currentColor, C knocked out)",
+        "canva/wordmark.svg": "https://www.canva.dev/assets/connect/Canva-logos.zip → Canva logos/svg/Canva type logo.svg"
+      }
+    },
+    "runpod": {
+      "name": "Runpod",
+      "trademark": "Runpod, Inc.",
+      "source": "https://www.runpod.io/brandkit",
+      "brandColor": "#5D29F0",
+      "icon": "runpod/icon.svg",
+      "iconColor": "runpod/icon-color.svg",
+      "lockup": {
+        "main": "runpod/logo.svg",
+        "mono": "runpod/logo-mono.svg"
+      },
+      "dark": {
+        "iconColor": "runpod/icon-color-dark.svg",
+        "lockup": {
+          "main": "runpod/logo-dark.svg"
+        }
+      },
+      "monoRestricted": true,
+      "monoTerms": "Runpod's brand kit: \"Use the logo exactly as supplied. Don't change its shape, color, or parts\"; \"Do not apply colors outside the approved logo colors\" (purple, black, white, and purple-on-dark). icon.svg and logo-mono.svg (currentColor) follow the set's one-color convention.",
+      "notes": "The name is 'Runpod' (not 'RunPod') since 2025-06. Files from the brand kit's logo zip (RGB SVG, dated 2026-08-19). icon-color = the purple logomark (#5D29F0) for light backgrounds; dark = the kit's purple-on-dark logomark (#9289FE). icon.svg = the kit's black logomark in currentColor. lockup = the full logo in purple (symbol) and black; dark = purple-on-dark (#9289FE symbol, white wordmark); mono = the kit's black full logo in currentColor. The kit's own brand.json notes three file sets on its site; the zip is the one the brand page says to download.",
+      "gaps": [],
+      "checked": "2026-12-01",
+      "version": "brand kit logo zip dated 2026-08-19 (page refreshed 2026-11-06)",
+      "license": "Trademark of Runpod. Use the logo exactly as supplied, in approved colors; co-branded work needs Runpod's approval (https://www.runpod.io/brandkit).",
+      "usage": "Purple on light, purple-on-dark or white on dark, black where one color is needed; never another color. Co-branding needs Runpod's approval.",
+      "sourceFiles": {
+        "runpod/icon-color.svg": "https://cdn.prod.website-files.com/69ce570adca53340abab8376/6aee2af7b9996d58b7f452e5_Runpod%20Logos.zip → Runpod Logos/RGB/SVG/Dark Mode/Logomark_Dark Purple RGB.svg",
+        "runpod/icon-color-dark.svg": "https://cdn.prod.website-files.com/69ce570adca53340abab8376/6aee2af7b9996d58b7f452e5_Runpod%20Logos.zip → Runpod Logos/RGB/SVG/Light Mode/Logomark_Light Purple RGB.svg",
+        "runpod/icon.svg": "https://cdn.prod.website-files.com/69ce570adca53340abab8376/6aee2af7b9996d58b7f452e5_Runpod%20Logos.zip → Runpod Logos/RGB/SVG/Dark Mode/Logomark_Dark Black RGB.svg (currentColor)",
+        "runpod/logo.svg": "https://cdn.prod.website-files.com/69ce570adca53340abab8376/6aee2af7b9996d58b7f452e5_Runpod%20Logos.zip → Runpod Logos/RGB/SVG/Dark Mode/Full Logo_Dark Purple RGB.svg",
+        "runpod/logo-dark.svg": "https://cdn.prod.website-files.com/69ce570adca53340abab8376/6aee2af7b9996d58b7f452e5_Runpod%20Logos.zip → Runpod Logos/RGB/SVG/Light Mode/Full Logo_Light Purple RGB.svg",
+        "runpod/logo-mono.svg": "https://cdn.prod.website-files.com/69ce570adca53340abab8376/6aee2af7b9996d58b7f452e5_Runpod%20Logos.zip → Runpod Logos/RGB/SVG/Dark Mode/Full Logo_Dark Black RGB.svg (currentColor)"
+      }
+    },
+    "ngrok": {
+      "name": "ngrok",
+      "trademark": "ngrok Inc.",
+      "source": "https://ngrok.com/brand",
+      "icon": "ngrok/icon.svg",
+      "lockup": {
+        "main": "ngrok/logo.svg",
+        "mono": "ngrok/logo-mono.svg"
+      },
+      "dark": {
+        "lockup": {
+          "main": "ngrok/logo-dark.svg"
+        }
+      },
+      "monoRestricted": true,
+      "monoTerms": "ngrok's brand page: dark (#121212) and white versions only, \"Please don't recolor either.\" icon.svg (currentColor) must render dark or white.",
+      "permissionNeeded": true,
+      "permissionTerms": "\"All ngrok trademarks, logos, and other brand elements are subject to ngrok's Terms of Service\" (https://ngrok.com/brand); the terms say ngrok's marks \"may not be copied, imitated or used ... without the prior written permission of ngrok\" (https://ngrok.com/tos). The brand page itself invites use \"in press, partnerships, or your open-source projects\".",
+      "notes": "Monochrome by design: the logo is the lowercase 'ngrok' wordmark, and the 'n' lettermark is the icon; the kit (ngrok-logos.zip, 2026-04-21) supplies each in dark #121212 and white. icon.svg = the dark 'n' in currentColor. lockup = the dark wordmark; dark = the white one; mono = currentColor. The kit's SVGs have no viewBox; one is set from their width and height.",
+      "gaps": [],
+      "checked": "2026-12-01",
+      "version": "logo kit dated 2026-04-21",
+      "license": "Trademark of ngrok. Don't recolor; brand use is subject to ngrok's Terms of Service, which require prior written permission (https://ngrok.com/brand, https://ngrok.com/tos).",
+      "usage": "The 'n' or the wordmark in dark or white only; always lowercase 'ngrok'.",
+      "sourceFiles": {
+        "ngrok/icon.svg": "https://ngrok.com/assets/brand/ngrok-logos.zip → ngrok-logos/ngrok/svg/ngrok-n-dark.svg (currentColor)",
+        "ngrok/logo.svg": "https://ngrok.com/assets/brand/ngrok-logos.zip → ngrok-logos/ngrok/svg/ngrok-logo-dark.svg",
+        "ngrok/logo-dark.svg": "https://ngrok.com/assets/brand/ngrok-logos.zip → ngrok-logos/ngrok/svg/ngrok-logo-white.svg",
+        "ngrok/logo-mono.svg": "https://ngrok.com/assets/brand/ngrok-logos.zip → ngrok-logos/ngrok/svg/ngrok-logo-dark.svg (currentColor)"
+      }
+    },
+    "signoz": {
+      "name": "SigNoz",
+      "trademark": "SigNoz, Inc.",
+      "source": "https://signoz.io",
+      "brandColor": "#FF5E19",
+      "icon": "signoz/icon.svg",
+      "iconColor": "signoz/icon-color.svg",
+      "lockup": {
+        "main": "signoz/logo.svg"
+      },
+      "dark": {
+        "lockup": {
+          "main": "signoz/logo-dark.svg"
+        }
+      },
+      "notes": "The current mark: a red-orange gradient tile (#FF5E19 to #FF2929) with a white eye glyph, as in signoz.io's header. SigNoz publishes no brand kit. lockup = the header's light and dark lockups (wordmark #1E1F24 / #ECEEF2); the glyph's drop and inner shadows (SVG filters) are dropped, since the allowlist takes no shadow filter. icon-color = the tile cut out of that lockup (its paths unchanged, viewBox on the tile's bounds). icon.svg = the tile in currentColor with the glyph knocked out (one evenodd path). SigNoz's GitHub frontend still holds the earlier flat orange mark (#F15931), not used.",
+      "gaps": [
+        "no brand kit or logo terms published (signoz.io/brand, /press, /media-kit return 404)",
+        "no icon-only file in the header's colors: icon-color is cut from the lockup"
+      ],
+      "checked": "2026-12-01",
+      "version": "current signoz.io header mark, 2026-12",
+      "license": "Trademark of SigNoz, Inc. (SIGNOZ, USPTO registered). No logo terms found; nominative use.",
+      "usage": "The tile or the lockup as served on signoz.io; one color where needed. No published terms; nominative use.",
+      "sourceFiles": {
+        "signoz/icon-color.svg": "https://signoz.io/img/signoz-lockup-full-color-light.svg (the tile and glyph; shadows dropped)",
+        "signoz/icon.svg": "https://signoz.io/img/signoz-lockup-full-color-light.svg (the tile, currentColor, glyph knocked out)",
+        "signoz/logo.svg": "https://signoz.io/img/signoz-lockup-full-color-light.svg (shadows dropped)",
+        "signoz/logo-dark.svg": "https://signoz.io/img/signoz-lockup-full-color-dark.svg (shadows dropped)"
+      }
+    },
+    "amp": {
+      "name": "Amp",
+      "trademark": "Amp Frontier Corporation",
+      "source": "https://ampcode.com/press-kit",
+      "icon": "amp/icon.svg",
+      "iconColor": "amp/icon-color.svg",
+      "lockup": {
+        "main": "amp/logo.svg"
+      },
+      "dark": {
+        "lockup": {
+          "main": "amp/logo-dark.svg"
+        }
+      },
+      "notes": "Amp's own mark, not Sourcegraph's (Amp became a separate company from Sourcegraph in 2025-12). The logo is the lowercase 'amp' wordmark, black or white; there is no separate symbol. icon-color = the press kit's app icon as rounded for the site's favicon.svg (the wordmark in cream #DFDFC1 on a dark green gradient tile), its drop shadow dropped (the allowlist takes no shadow filter). icon.svg = the press kit's light logo (the wordmark) in currentColor, viewBox squared. lockup = the light logo; dark = the dark logo.",
+      "gaps": [
+        "no logo-use guidelines in the press kit"
+      ],
+      "checked": "2026-12-01",
+      "version": "press kit, 2026-12",
+      "license": "Trademark of Amp (\"All of Amp's trademarks, service marks, and trade names are proprietary to Amp or its affiliates\", https://ampcode.com/terms). The press kit offers its files without stated conditions. Nominative use.",
+      "usage": "The wordmark in black or white, or the app icon. No published terms; nominative use.",
+      "sourceFiles": {
+        "amp/icon-color.svg": "https://ampcode.com/favicon.svg (drop shadow dropped)",
+        "amp/icon.svg": "https://ampcode.com/logo-light.svg (currentColor)",
+        "amp/logo.svg": "https://ampcode.com/logo-light.svg",
+        "amp/logo-dark.svg": "https://ampcode.com/logo-dark.svg"
+      },
+      "modeCheck": "A tile mark: the cream wordmark sits inside the dark green tile, so it reads against the tile in both modes."
+    },
+    "expo": {
+      "name": "Expo",
+      "trademark": "650 Industries, Inc. (Expo)",
+      "source": "https://expo.dev/brand",
+      "icon": "expo/icon.svg",
+      "lockup": {
+        "main": "expo/logo.svg",
+        "mono": "expo/logo-mono.svg"
+      },
+      "monoRestricted": true,
+      "monoTerms": "Expo's brand page: \"Do not modify the permitted Expo logos, including changing the color, dimensions, or combining with other words or design elements.\" The kit is black, with white PNGs; expo.dev itself draws its header logo in currentColor, which is the source of logo-mono.svg. icon.svg (currentColor) follows the set's one-color convention.",
+      "notes": "Monochrome by design: Expo's chevron symbol and wordmark in black. Files from the brand page's logo zip (github.com/expo/logos, about 2020; the paths match the live expo.dev header, so it is still current). icon.svg = the kit's symbol ('logo-type-a') in currentColor, viewBox squared. lockup = the kit's black wordmark lockup; mono = the expo.dev header's currentColor lockup.",
+      "gaps": [
+        "no white or dark-background SVG: the kit's white versions are PNGs (png/*-light.png)"
+      ],
+      "checked": "2026-12-01",
+      "version": "logo kit (github.com/expo/logos), current on expo.dev 2026-12",
+      "license": "Trademark of Expo. Permitted uses include stating that you use or integrate with Expo, less prominently than your own name and logo; don't modify the logos; other uses need Expo's prior written permission (https://expo.dev/brand).",
+      "usage": "The symbol or lockup in black (white on dark), unmodified, to say we use Expo.",
+      "sourceFiles": {
+        "expo/icon.svg": "https://github.com/expo/logos/archive/main.zip → logos-main/svg/logo-type-a.svg (currentColor)",
+        "expo/logo.svg": "https://github.com/expo/logos/archive/main.zip → logos-main/svg/logo-wordmark.svg",
+        "expo/logo-mono.svg": "https://expo.dev/brand (the header logo, inline SVG in currentColor)"
+      }
+    },
+    "elevenlabs": {
+      "name": "ElevenLabs",
+      "trademark": "ElevenLabs",
+      "source": "https://elevenlabs.io/brand",
+      "icon": "elevenlabs/icon.svg",
+      "lockup": {
+        "main": "elevenlabs/logo.svg",
+        "mono": "elevenlabs/logo-mono.svg"
+      },
+      "dark": {
+        "lockup": {
+          "main": "elevenlabs/logo-dark.svg"
+        }
+      },
+      "notes": "Monochrome by design: the '11' symbol (two bars) and the ElevenLabs wordmark, in black and white. icon.svg = the brand page's symbol in currentColor, its 876 artboard (which holds the symbol's clear space) cropped to a square on the bars. lockup = the logo zip's black logo; dark = its white one; mono = currentColor.",
+      "gaps": [],
+      "checked": "2026-12-01",
+      "version": "brand page kit, 2026-12",
+      "license": "Trademark of ElevenLabs. The brand page asks that its guidelines be followed when its branding is used in third-party materials, and sets clear space and name spelling; no recolor rule is stated there (https://elevenlabs.io/brand). Nominative use.",
+      "usage": "The symbol or the logo in black or white, with the clear space the brand page sets; write the name 'ElevenLabs'.",
+      "sourceFiles": {
+        "elevenlabs/icon.svg": "https://11labs-nonprd-15f22c1d.s3.eu-west-3.amazonaws.com/a2ea339b-8b5e-41bb-b706-24eda8a4c9e3/elevenlabs-symbol.svg (currentColor; artboard cropped to the bars)",
+        "elevenlabs/logo.svg": "https://11labs-nonprd-15f22c1d.s3.eu-west-3.amazonaws.com/45748ad8-5ef9-4843-b060-c73caa462fb0/elevenlabs-logos.zip → elevenlabs-logo-black.svg",
+        "elevenlabs/logo-dark.svg": "https://11labs-nonprd-15f22c1d.s3.eu-west-3.amazonaws.com/45748ad8-5ef9-4843-b060-c73caa462fb0/elevenlabs-logos.zip → elevenlabs-logo-white.svg",
+        "elevenlabs/logo-mono.svg": "https://11labs-nonprd-15f22c1d.s3.eu-west-3.amazonaws.com/45748ad8-5ef9-4843-b060-c73caa462fb0/elevenlabs-logos.zip → elevenlabs-logo-black.svg (currentColor)"
+      }
+    },
+    "scaleway": {
+      "name": "Scaleway",
+      "trademark": "Scaleway SAS",
+      "source": "https://ultraviolet.scaleway.com/6dd9b5c45/p/94fd83-scaleway-logo",
+      "brandColor": "#521094",
+      "icon": "scaleway/icon.svg",
+      "iconColor": "scaleway/icon-color.svg",
+      "lockup": {
+        "main": "scaleway/logo.svg"
+      },
+      "dark": {
+        "iconColor": "scaleway/icon-color-dark.svg",
+        "lockup": {
+          "main": "scaleway/logo-dark.svg"
+        },
+        "derived": "icon-color-dark is made by OpenMined: the purple logomark's geometry in white, as Scaleway's kit lists a white logomark and scaleway.com's favicon turns the mark white in dark mode. logo-dark is Scaleway's own (scaleway.com's header)."
+      },
+      "monoRestricted": true,
+      "monoTerms": "Scaleway's logo guidelines: \"Use the logo as is in the official solid colors\"; \"Do not outline the logo or change the colors\"; white and purple are the main logos, full black \"if you don't have choice\" (https://ultraviolet.scaleway.com/6dd9b5c45/p/6840d3-logo). icon.svg (currentColor) follows the set's one-color convention.",
+      "notes": "The two-chevron logomark and 'Scaleway' logotype of the 2023-11 rebrand. The kit's six logo files (Ultraviolet design site) load through short-lived signed links and couldn't be fetched; the files here are Scaleway's own from its GitHub org (scaleway/scaleway-dify-plugin) and scaleway.com. icon-color = the purple (#521094, the kit's 'strong' violet) logomark, viewBox squared; dark = derived (see dark.derived). icon.svg = the dark (#151A2D) logomark in currentColor. lockup = the purple full logo; dark = scaleway.com's white header logo.",
+      "gaps": [
+        "the kit's own files (Scaleway-Logo / -Logomark, White / Purple / Dark) not fetched: they load through short-lived signed links on the Ultraviolet site; confirm these match them",
+        "no white logomark file reached: icon-color-dark is derived"
+      ],
+      "checked": "2026-12-01",
+      "version": "2023-11 rebrand (ai-PULSE)",
+      "license": "Trademark of Scaleway. Scaleway grants \"a personal, non-exclusive, non-transferable, revocable, worldwide license to use the Multimedia Resources\", with authorship attributed to Scaleway, within its usage guidelines (https://ultraviolet.scaleway.com/6dd9b5c45/p/94fd83-scaleway-logo).",
+      "usage": "The full logo in purple or white (black if neither works); the logomark alone only where the full logo doesn't fit. Don't change the colors.",
+      "sourceFiles": {
+        "scaleway/icon-color.svg": "https://raw.githubusercontent.com/scaleway/scaleway-dify-plugin/2f31f6c85097ce7b46a686dc9bc8da94c916bf11/_assets/scaleway.svg",
+        "scaleway/icon-color-dark.svg": "https://raw.githubusercontent.com/scaleway/scaleway-dify-plugin/2f31f6c85097ce7b46a686dc9bc8da94c916bf11/_assets/scaleway.svg (purple set to white)",
+        "scaleway/icon.svg": "https://raw.githubusercontent.com/scaleway/scaleway-dify-plugin/2f31f6c85097ce7b46a686dc9bc8da94c916bf11/_assets/scaleway-dark.svg (currentColor)",
+        "scaleway/logo.svg": "https://raw.githubusercontent.com/scaleway/scaleway-dify-plugin/2f31f6c85097ce7b46a686dc9bc8da94c916bf11/_assets/scaleway-full.svg",
+        "scaleway/logo-dark.svg": "https://www.scaleway.com/_next/static/media/logo.364z9575fph9v.svg (scaleway.com header)"
+      }
+    },
+    "overleaf": {
+      "name": "Overleaf",
+      "trademark": "Digital Science UK Ltd (Overleaf)",
+      "source": "https://www.overleaf.com/for/partners/logos",
+      "brandColor": "#046530",
+      "icon": "overleaf/icon.svg",
+      "iconColor": "overleaf/icon-color.svg",
+      "lockup": {
+        "main": "overleaf/logo.svg",
+        "mono": "overleaf/logo-mono.svg"
+      },
+      "dark": {
+        "lockup": {
+          "main": "overleaf/logo-dark.svg"
+        }
+      },
+      "permissionNeeded": true,
+      "permissionTerms": "\"Please find the official Overleaf logos below, for inclusion on print or online materials where permitted; please get in touch if you'd like to use one of our logos and haven't worked with us before\" (https://www.overleaf.com/for/partners/logos).",
+      "notes": "The leaf 'O' (2017 shape) and wordmark in Overleaf's dark green (#046530, since the 2024 site redesign; the older bright #138A07 is retired). Files from the official logos page. icon-color = the green O logo (#04652F), viewBox squared. icon.svg = the black O logo in currentColor. lockup = the primary logo; dark = the white logo; mono = the mono logo in currentColor.",
+      "gaps": [],
+      "checked": "2026-12-01",
+      "version": "2024 green (logos page, 2026-12)",
+      "license": "Trademark of Overleaf (Digital Science). The logos page offers its files for print or online materials where permitted, and asks first-time users to get in touch (https://www.overleaf.com/for/partners/logos).",
+      "usage": "The green O or the logo as supplied (white on dark); one color where needed. Overleaf asks to be contacted before first use.",
+      "sourceFiles": {
+        "overleaf/icon-color.svg": "https://images.ctfassets.net/nrgyaltdicpt/451Wbu94Q1X3M5QIk74QLL/08e42061e965fb152a329ded74cdc3ce/overleaf-o-logo-primary.svg",
+        "overleaf/icon.svg": "https://images.ctfassets.net/nrgyaltdicpt/5bPQCwFVVbryNscK3UPPhR/4faefb0a722f847a57277b00c80f07b6/overleaf-o-logo-black.svg (currentColor)",
+        "overleaf/logo.svg": "https://images.ctfassets.net/nrgyaltdicpt/3wVnhfXFGY8QzpAoTgwgAI/cfafbb46a98f7be18d7e098eedeb20ec/overleaf-logo-primary.svg",
+        "overleaf/logo-dark.svg": "https://images.ctfassets.net/nrgyaltdicpt/lrfSTdfvhXxtaEcldEGV0/6932002ad80fc61ef60c01c7e09c8e79/overleaf-logo-white.svg",
+        "overleaf/logo-mono.svg": "https://images.ctfassets.net/nrgyaltdicpt/5I1KtTlIPS6UK2A2TfaJvp/9d800d752e7c0020bfcc1ae16c364bda/overleaf-logo-mono.svg (currentColor)"
       }
     }
   }
