@@ -21,10 +21,12 @@
 
    A level and its shadow; on hover or focus one level up and a 2px lift, and a
    tilt away from the pointer (hover-card.js sets --card-tilt-x/-y; the knobs
-   below). The pointer light: in light mode the card shades except around the
-   pointer (the page's base multiplied in at 0.5, clear within 0.3 of the card's
-   width, full from one width out); in dark a faint white light (0.03). The
-   script sets --mx/--my/--cw. The icon (32px) top-aligns 8px down; on hover its
+   below). The pointer light is one size in both modes, sized to the card: a
+   reach of 0.85 of the card's width (--hl-r) and an inner radius of 0.3 of the
+   reach (--hl-in). Light mode shades the outside: clear within the inner
+   radius, full at the reach (the page's base multiplied in at 0.5). Dark mode
+   lights the inside: white within the inner radius, gone at the reach, at 0.03.
+   The script sets --mx/--my/--cw. The icon (32px) top-aligns 8px down; on hover its
    colored copy (the hue's two-tone, moving) and glow fade in over the mono one.
    The arrow stays mono and nudges right. */
 .hcard { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-start; gap: var(--spacing-lg);
@@ -70,11 +72,12 @@
 .hcard__icon > :is(.hcard__glow, .hcard__color) { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--transition-base); }
 .hcard__icon > .hcard__glow { z-index: -1; filter: blur(6px); }
 .hcard__icon :is(.hcard__glow, .hcard__color) :is(path, circle, rect, line, polyline, polygon, ellipse) { stroke: var(--ci-stroke); }
-.hcard__light { --hl-o: 0.5; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity var(--transition-base);
+.hcard__light { --hl-o: 0.5; --hl-r: calc(var(--cw, 320px) * 0.85); --hl-in: calc(var(--hl-r) * 0.3);
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity var(--transition-base);
   mix-blend-mode: multiply;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), transparent calc(var(--cw, 320px) * 0.3), var(--surface-base) var(--cw, 320px)); }
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), transparent var(--hl-in), var(--surface-base) var(--hl-r)); }
 [data-theme="dark"] .hcard__light { --hl-o: 0.03; mix-blend-mode: normal;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--white), transparent); }
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--white) var(--hl-in), transparent var(--hl-r)); }
 /* Minimal (inside data-interaction="minimal"): one level up and the icon in its
    hue's key, standing still (--ci-key, set on the card); no lift, tilt, light,
    glow or colorflow. In the colorflow's place, a still fade of the hue's key to
