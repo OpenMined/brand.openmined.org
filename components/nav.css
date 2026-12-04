@@ -20,8 +20,8 @@
      </div>
 
    Items are labels in the headline color, small text at 500. Quiet draws the
-   line the nav link draws (.link-nav): in from the left on hover and keyboard
-   focus, out to the right, and kept under the current item. Wash mixes black
+   line the nav link draws (.link-nav): in on hover and keyboard focus, out
+   again (sides: line-side.js, as on links), and kept under the current item. Wash mixes black
    over the surface (--state-current-wash, --state-hover-wash: more in dark
    mode, so it shows); strong fills the current item with --emphasis, its label
    in --on-emphasis, and hover is a faded fill of it, as on a tab. One current
@@ -42,10 +42,10 @@
 .nav:not(.nav--wash, .nav--strong) .nav__item {
   padding: 0 0 2px; border-radius: 0;
   background-image: linear-gradient(var(--line-strong), var(--line-strong)); background-repeat: no-repeat;
-  background-size: 0% var(--stroke-sm); background-position: right bottom;
+  background-size: 0% var(--stroke-sm); background-position: var(--line-side, right) bottom;
 }
 @media (hover: hover) {
-  .nav:not(.nav--wash, .nav--strong) .nav__item:hover { background-size: 100% var(--stroke-sm); background-position: left bottom; }
+  .nav:not(.nav--wash, .nav--strong) .nav__item:hover { background-size: 100% var(--stroke-sm); background-position: var(--line-side, left) bottom; }
 }
 .nav:not(.nav--wash, .nav--strong) .nav__item:is(:focus-visible, [aria-current]:not([aria-current="false"]), [aria-pressed="true"]) { background-size: 100% var(--stroke-sm); background-position: left bottom; }
 

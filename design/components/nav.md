@@ -8,7 +8,7 @@ tokens: [--text-headline, --text-muted, --line-strong, --stroke-sm, --black, --s
 ---
 
 **Anatomy.** A horizontal row of items, labels in the headline color at small size, 500, with an optional count in the muted color. One item is current. Three levels, the same markup, a modifier on the row:
-- **Quiet** (`.nav`, the default): plain text, the nav link's line under the current item. On hover and keyboard focus the line draws in from the left and leaves to the right, as on a nav link (*Links*).
+- **Quiet** (`.nav`, the default): plain text, the nav link's line under the current item. On hover and keyboard focus the line draws in from the side the pointer comes in and leaves toward the side it goes out, as on a nav link (*Links*).
 - **Wash** (`.nav--wash`): the current item darkens the surface under it (black mixed in, `--state-current-wash`), a soft chip in either mode; hover darkens about half as much (`--state-hover-wash`), so hover and current differ.
 - **Strong** (`.nav--strong`): the current item fills with the strong gray (`--emphasis`, its label in `--on-emphasis`), as a selected tab or a checked control does; hover is a faded fill of it (`--emphasis` at 10%), a preview of being current.
 
