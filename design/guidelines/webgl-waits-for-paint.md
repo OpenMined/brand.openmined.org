@@ -2,7 +2,7 @@
 type: Guideline
 title: WebGL waits for the painted page, and stands still without a GPU
 description: A WebGL graphic makes its context only after the page has painted, and draws one still frame on a software renderer.
-status: draft
+status: released
 tags: [graphics, motion, performance]
 tokens: []
 ---
