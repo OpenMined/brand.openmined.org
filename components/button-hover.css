@@ -39,7 +39,11 @@
   opacity: 0; transition: opacity var(--transition-base);
 }
 .btn-flow--glow { z-index: -2; filter: blur(8px); }
-.btn-flow--fill { z-index: -1; }
+/* The fill clips to the button's corners by a mask too: Safari doesn't clip its
+   moving, blended layers to overflow + border-radius alone, and fills a square.
+   -webkit- first: a minifier that keeps one of the pair keeps the standard one.
+   The glow isn't masked; it spreads outside the button. */
+.btn-flow--fill { z-index: -1; -webkit-mask-image: linear-gradient(var(--black) 0 0); mask-image: linear-gradient(var(--black) 0 0); }
 .btn.has-flow:is(:hover, :focus-visible) .btn-flow--fill { opacity: 1; }
 .btn.has-flow:is(:hover, :focus-visible) .btn-flow--glow { opacity: 0.3; }
 
