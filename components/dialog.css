@@ -46,9 +46,10 @@
   background: var(--surface-raise-1); color: var(--text-body); box-shadow: var(--shadow-raise-2);
 }
 .dialog:focus { outline: none; }
-.dialog::backdrop { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+/* -webkit- first, the standard property last: a minifier that merges the pair (Lightning CSS) keeps the last one, and Chrome reads only the standard one. */
+.dialog::backdrop { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 @media (prefers-reduced-transparency: reduce) {
-  .dialog::backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; background: color-mix(in srgb, var(--surface-sunken) 95%, transparent); }
+  .dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--surface-sunken) 95%, transparent); }
 }
 .dialog__body { display: flex; flex-direction: column; gap: var(--spacing-3xl); padding: var(--spacing-5xl); }
 @media (max-width: 640px) { .dialog__body { gap: var(--spacing-xl); padding: var(--spacing-xl); } }

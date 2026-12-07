@@ -110,10 +110,12 @@ export async function singleEmbed(name: string) {
   const { build } = await import('esbuild');
   const colors = brandColorsJs();
   const r = await build({
-    entryPoints: [join(ROOT, 'public/embeds', name)], bundle: true, format: 'esm', write: false, target: 'es2020', legalComments: 'inline',
+    entryPoints: [join(ROOT, 'embeds', name)], bundle: true, format: 'esm', write: false, target: 'es2020', legalComments: 'inline',
     plugins: [{ name: 'brand-colors', setup(b) {
       b.onResolve({ filter: /brand-colors\.js$/ }, () => ({ path: 'brand-colors', namespace: 'omds' }));
       b.onLoad({ filter: /.*/, namespace: 'omds' }, () => ({ contents: colors, loader: 'js' }));
+      // ./gl-gate.js is served beside the embeds (src/pages/embeds/gl-gate.js.ts); its source is components/.
+      b.onResolve({ filter: /^\.\/gl-gate\.js$/ }, () => ({ path: join(ROOT, 'components/gl-gate.js') }));
     } }],
   });
   return stamped(r.outputFiles[0].text, 'js');
@@ -135,7 +137,7 @@ export async function omdsThemeJs() {
 export async function omdsStartJs() {
   const { build } = await import('esbuild');
   const r = await build({
-    stdin: { contents: "import * as o from './components/index.js';\no.buttonHover(); o.hoverCards(); o.cardFlows(); o.linkCards(); o.fieldLights(); o.tabs(); o.codeCopy(); o.statCards(); o.tooltips(); o.menus(); o.dialogs(); o.lineFlow(); o.diagrams(); o.themeToggle();", resolveDir: ROOT, loader: 'js' },
+    stdin: { contents: "import * as o from './components/index.js';\no.buttonHover(); o.hoverCards(); o.cardFlows(); o.linkCards(); o.fieldLights(); o.tabs(); o.codeCopy(); o.statCards(); o.tooltips(); o.menus(); o.dialogs(); o.lineFlow(); o.diagrams(); o.themeToggle(); o.lineSide();", resolveDir: ROOT, loader: 'js' },
     bundle: true, format: 'esm', write: false, target: 'es2020', legalComments: 'none',
   });
   return r.outputFiles[0].text;

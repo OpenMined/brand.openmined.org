@@ -23,7 +23,7 @@ The colorflow (`<om-stream>`), the gradient map (`<om-mesh>`) and the diamond (`
 
 **Extra stops.** A graphic can need a color the spectrum doesn't carry. An extra stop is fitted like gold or orange but stays out of the spectrum, and only a graphic's list uses it. **Magenta** is one, for the gradient map's left side, where red and violet sit too far apart to blend.
 
-**Pass the colors in.** Give each embed its colors through its `colors` attribute, read from the gradient tokens, so it follows the palette and the mode. Without `colors` an embed falls back to its built-in colors (`public/embeds/brand-colors.js`), which aren't the v2 palette yet.
+**Pass the colors in.** Give each embed its colors through its `colors` attribute, read from the gradient tokens, so it follows the palette and the mode. Without `colors` an embed falls back to its built-in colors (`/embeds/brand-colors.js`), which aren't the v2 palette yet.
 
 ## Open
 

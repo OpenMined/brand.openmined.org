@@ -4,11 +4,11 @@
    The long-read scope: a blog post, a whitepaper, a letter. Styles the bare
    elements of flowing content and the rhythm between them; anything carrying
    a class keeps its own styling. Needs: the v2 tokens and type.css (headings,
-   code, blockquote). Content links: add .content-links (link.css). Width and
+   code, blockquote). Its plain links are content links (link.css). Width and
    breakouts: .prose-article (layout.css). No script.
 
    Markup:
-     <article class="prose content-links">              (+ prose-article for the zones)
+     <article class="prose">                            (+ prose-article for the zones)
        <h2>A section</h2>
        <p>Paragraphs, <a href="…">links</a>, lists.</p>
        <figure><img src="…" alt="…"><figcaption>A caption.</figcaption></figure>

@@ -75,9 +75,9 @@ function servedLines(sha, name) {
   if (served.has(key)) return served.get(key);
   let lines = null;
   try {
-    const all = git(['ls-tree', '-r', '--name-only', sha, '--', 'components', 'src/tokens/v2', 'public/embeds', 'src/lib/embed-colors-helpers.js'])
+    const all = git(['ls-tree', '-r', '--name-only', sha, '--', 'components', 'src/tokens/v2', 'embeds', 'public/embeds', 'src/lib/embed-colors-helpers.js'])
       .split('\n').filter(f => /\.(css|js)$/.test(f));
-    const own = all.filter(f => f === `components/${name}` || f === `public/embeds/${name}`);
+    const own = all.filter(f => f === `components/${name}` || f === `embeds/${name}` || f === `public/embeds/${name}`);
     lines = new Set((own.length ? own : all).flatMap(f => git(['show', `${sha}:${f}`]).split('\n').map(norm)));
   } catch { /* commit not in this clone */ }
   served.set(key, lines);

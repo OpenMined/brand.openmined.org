@@ -60,7 +60,7 @@ const colorIcon = (name: string, hue: string, size = 32) => {
 };
 const op = (i: number) => { const [n, hue] = OPS[i]; return hue ? colorIcon(n, hue) : ic(n); };
 ---
-<Website slug="syfthub" current="Solutions" init={`omds.themeToggle(); omds.twoTone(); omds.buttonHover(); omds.hoverCards(); omds.cardFlows(); omds.linkCards(); omds.fieldLights();\n${FOLLOW_JS}`}>
+<Website slug="syfthub" current="Solutions" init={`omds.lineSide(); omds.themeToggle(); omds.twoTone(); omds.buttonHover(); omds.hoverCards(); omds.cardFlows(); omds.linkCards(); omds.fieldLights();\n${FOLLOW_JS}`}>
   <Fragment slot="head">
     <script type="module" src="/embeds/om-mesh.js" is:inline></script>
     <style is:inline>

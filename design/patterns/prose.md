@@ -7,7 +7,7 @@ tags: [typography]
 tokens: [--prose-gap, --prose-gap-wide, --prose-gap-section, --prose-gap-break, --prose-gap-h2, --prose-gap-h2-spacious, --prose-gap-h3, --prose-gap-h4, --prose-gap-h5, --line-height-prose, --font-size-sm]
 ---
 
-**Scope.** `.prose` on the element that holds a long read (a blog post, a whitepaper, a letter) styles its bare elements and the rhythm between them. Anything with a class keeps its own styling. Add `.content-links` for the content link and `.prose-article` for the reading column and breakouts (*Layout*).
+**Scope.** `.prose` on the element that holds a long read (a blog post, a whitepaper, a letter) styles its bare elements and the rhythm between them. Anything with a class keeps its own styling. Its plain links are content links (*Link*), with nothing to add. Add `.prose-article` for the reading column and breakouts (*Layout*).
 
 **Rhythm.** One rule owns each gap between neighbors, so nothing depends on margins collapsing and the rhythm is the same in block, flex and grid layouts. The rhythm follows the tag, never the size a heading renders at. Space above a heading holds whatever comes before it and steps down by level.
 

@@ -6,7 +6,7 @@ import Website from '../../examples/kit/Website.astro';
 import JoinPanel from '../../examples/kit/JoinPanel.astro';
 import { FOLLOW_JS } from '../../lib/examples';
 ---
-<Website chrome={false} slug="join-form" init={`omds.buttonHover(); omds.fieldLights();
+<Website chrome={false} slug="join-form" init={`omds.lineSide(); omds.buttonHover(); omds.fieldLights();
 ${FOLLOW_JS}`}>
   <Fragment slot="head">
     <script type="module" src="/embeds/om-mesh.js" is:inline></script>

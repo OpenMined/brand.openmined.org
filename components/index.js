@@ -15,6 +15,7 @@ export { place, cssColors } from './flow.js';
 export { lineFlow } from './line-flow.js';
 export { diagrams, diagramPath, diagramSvg } from './diagram.js';
 export { tabs } from './tabs.js';
+export { lineSide } from './line-side.js';
 export { codeCopy } from './code-copy.js';
 export { tooltips } from './tooltip.js';
 export { menus } from './menu.js';

@@ -297,6 +297,12 @@
       "style": "line",
       "status": "approved"
     },
+    "puzzle": {
+      "src": "tabler",
+      "style": "line",
+      "status": "approved",
+      "note": "Modules, extensions, integrations"
+    },
     "radar": {
       "src": "tabler",
       "style": "line",
@@ -631,8 +637,8 @@
       "match": "gap"
     },
     "logo-flower": {
-      "use": null,
-      "match": "gap"
+      "use": "puzzle",
+      "match": "exact"
     },
     "search-outline": {
       "use": "search",

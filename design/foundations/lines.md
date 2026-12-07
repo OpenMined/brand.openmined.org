@@ -11,8 +11,8 @@ Lines are drawn, not boxed: an outline shows the same surface on both sides of i
 
 | Token | Value | Use it for |
 | --- | --- | --- |
-| `--line-strong` | the `--text-body` gray step | **The line style.** Outlines, the secondary button's outline, link underlines, and the nav link's hover line. |
-| `--line` | gray 300 · gray 600 dark | Dividers: a single edge between two things. Every line in a diagram. One step darker than the sunken level in light mode, so it shows there too. |
+| `--line-strong` | the `--text-body` gray step | **The line style.** Outlines, the secondary button's outline, link underlines, the nav link's hover line, and a divider between sections (*Section dividers only where needed*). |
+| `--line` | gray 300 · gray 600 dark | Dividers inside a section: a single edge between two things. Every line in a diagram. One step darker than the sunken level in light mode, so it shows there too. |
 | `--line-focus` | gray 500 · gray 400 dark | Focus on form controls: 3:1 or more on every surface. |
 | `--stroke-sm` | 1px | Every line, unless one below applies. |
 | `--stroke-md` | 1.5px | A diagram's outer outline, one step above the lines inside it. |

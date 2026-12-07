@@ -95,7 +95,7 @@ tool marks stay fills. A name missing from the set fails the build. `icons/READM
 
 ## Brand graphics (`<om-diamond>`, `<om-stream>`, `<om-mesh>`)
 
-Framework-free web components in `public/embeds/`, served at `/embeds/*` with open CORS. Each
+Framework-free web components in `embeds/`, served stamped at `/embeds/*` with open CORS. Each
 is independent and self-cleans. Colors come from `brand-colors.js`; an element with
 `data-follow` takes token colors at run time (see the examples' `FOLLOW_JS`). The hover-card
 colorflow and diagram pulses are components (`components/card-flow.js` on the shared renderer
