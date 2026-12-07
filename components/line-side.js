@@ -11,6 +11,14 @@
  * (or for keyboard focus) the lines keep their fallback: in from the left, out
  * to the right. Mouse and pen only: touch has no hover. Safe to call again.
  *
+ * The side is decided once per visit: the element the pointer is in is
+ * remembered, and another "over" for it changes nothing. A browser can report
+ * an entry on every move: Chrome does after a page replaces itself with
+ * document.write (a password-gated post, unlocked by typing the password), and
+ * deciding again each time flipped the line to the other side as the pointer
+ * passed the middle. For the same reason, arriving at a different element
+ * counts as leaving the remembered one, in case its "out" never came.
+ *
  *   import { lineSide } from './line-side.js';
  *   lineSide();
  */
@@ -21,13 +29,25 @@ let listening = false;
 export function lineSide(selector = ITEMS) {
   if (listening) return;
   listening = true;
-  const mark = (e) => {
-    if (e.pointerType === 'touch') return;
-    const el = e.target instanceof Element ? e.target.closest(selector) : null;
-    if (!el || (e.relatedTarget instanceof Node && el.contains(e.relatedTarget))) return;
+  let current = null; // the element the pointer is in; its side is decided
+  const item = (e) => (e.target instanceof Element ? e.target.closest(selector) : null);
+  const mark = (el, e) => {
     const r = el.getBoundingClientRect();
     el.style.setProperty('--line-side', e.clientX < r.left + r.width / 2 ? 'left' : 'right');
   };
-  document.addEventListener('pointerover', mark, { passive: true });
-  document.addEventListener('pointerout', mark, { passive: true });
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch') return;
+    const el = item(e);
+    if (el === current) return; // still inside: the side stays as it entered
+    if (current) mark(current, e); // left it without an "out"
+    current = el;
+    if (el) mark(el, e);
+  }, { passive: true });
+  document.addEventListener('pointerout', (e) => {
+    if (e.pointerType === 'touch') return;
+    const el = item(e);
+    if (!el || el !== current || (e.relatedTarget instanceof Node && el.contains(e.relatedTarget))) return;
+    mark(el, e);
+    current = null;
+  }, { passive: true });
 }
