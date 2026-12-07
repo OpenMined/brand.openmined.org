@@ -393,6 +393,11 @@
       "style": "line",
       "status": "approved",
       "note": "Status: danger, in --danger-fg"
+    },
+    "youtube": {
+      "src": "tool",
+      "style": "solid",
+      "status": "approved"
     }
   },
   "live": {
@@ -621,8 +626,8 @@
       "match": "tool"
     },
     "logo-youtube": {
-      "use": null,
-      "match": "gap"
+      "use": "youtube",
+      "match": "tool"
     },
     "logo-bluesky": {
       "use": "bluesky",
