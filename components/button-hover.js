@@ -11,8 +11,11 @@
  *   import { buttonHover } from './button-hover.js';
  *   buttonHover();                 // every .btn
  *   buttonHover('.hs-button');     // markup you can't edit (it must hold
- *                                  // children: a <button> or <a>, not an <input>)
+ *                                  // children: a <button> or <a>, not an <input>;
+ *                                  // for a vendor's input, a <button> in front of it)
  *
+ * The layers live inside the button: relabel a button through an element inside
+ * it (a label <span>), never its own textContent or innerHTML, which deletes them.
  * The layers and their motion are drawn by button-hover.css.
  */
 import { twoTone } from './two-tone.js';

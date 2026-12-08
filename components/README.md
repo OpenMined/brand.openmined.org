@@ -94,7 +94,9 @@ edit the markup (a vendor's form), point the script at the vendor's selector
 (`buttonHover('.hs-button')`) and map the vendor's classes onto the component's
 rules in your own CSS. Some components need structure a vendor may not give: the
 button hover needs an element that can hold children (`<button>` or `<a>`, not
-`<input>`).
+`<input>`). For a vendor's `<input type="submit">`, put a `<button type="submit">`
+with its label in front of it and hide the input; don't replace the input, which
+the vendor's script still owns.
 
 **Minimal and full.** Each component's main file is complete on its own, with minimal interaction states in plain CSS. The full layer is an add-on: `button-hover.css` and `.js`, `link-flow.css`, the field's pointer light (`field.js`) and the cards' tilt. Leave the add-ons out where motion doesn't fit (dense interfaces, platforms without scripts), or put `data-interaction="minimal"` on any region to keep it minimal on a page that loads them (`design/behaviors/interaction-states.md`).
 
