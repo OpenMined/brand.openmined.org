@@ -1729,6 +1729,43 @@
         "overleaf/logo-dark.svg": "https://images.ctfassets.net/nrgyaltdicpt/lrfSTdfvhXxtaEcldEGV0/6932002ad80fc61ef60c01c7e09c8e79/overleaf-logo-white.svg",
         "overleaf/logo-mono.svg": "https://images.ctfassets.net/nrgyaltdicpt/5I1KtTlIPS6UK2A2TfaJvp/9d800d752e7c0020bfcc1ae16c364bda/overleaf-logo-mono.svg (currentColor)"
       }
+    },
+    "firebase": {
+      "name": "Firebase",
+      "trademark": "Google LLC",
+      "source": "https://firebase.google.com/brand-guidelines",
+      "brandColor": "#FF9100",
+      "icon": "firebase/icon.svg",
+      "iconColor": "firebase/icon-color.svg",
+      "lockup": {
+        "main": "firebase/logo.svg",
+        "mono": "firebase/logo-mono.svg"
+      },
+      "dark": {
+        "lockup": {
+          "main": "firebase/logo-dark.svg"
+        }
+      },
+      "monoRestricted": true,
+      "monoTerms": "Firebase's guidelines: use the full-color logo wherever possible, the monochrome one only when the background conflicts with it; the pack's monochrome files are black and white, and the common errors list says not to use the flat knockout in any color but white (https://firebase.google.com/brand-guidelines). icon.svg and logo-mono.svg (currentColor) follow the set's one-color convention; show them in black or white only.",
+      "notes": "Every file is from Google's Firebase brand asset pack. icon-color = the full-color logomark (Firebase Yellow #FFC400, Orange #FF9100, Red #DD2C00); icon.svg = the pack's monochrome (outline) logomark in currentColor. logo = the standard horizontal lockup (#5E5E5E wordmark); dark = the pack's inverted lockup (white wordmark); mono = the monochrome horizontal lockup in currentColor. The black files wrap the mark in a clip to its own bounding box; the clip is dropped, the paths are unchanged. Not shown smaller than 24px high.",
+      "gaps": [
+        "the vertical lockups and the product icons and product lockups in the pack are not added"
+      ],
+      "permissionNeeded": true,
+      "permissionTerms": "Firebase's guidelines allow the standard lockup in presentation slides and blog posts, but not in a product or in any way that suggests Firebase endorsed or helped build it; never Firebase branding as the most prominent element on a page, nor the mark with your own product's name. Other uses go through Google's Brand Permissions site.",
+      "checked": "2026-12-08",
+      "version": "firebase-brand-assets.zip, 2026-12-08",
+      "license": "Trademark of Google LLC. Used as Firebase's brand guidelines allow (https://firebase.google.com/brand-guidelines); other uses need Google's brand permission.",
+      "usage": "Full-color logomark or lockup by preference; monochrome only in black or white, where the background conflicts with color; never the most prominent element, never implying endorsement; at least 24px high.",
+      "sourceFiles": {
+        "firebase/icon-color.svg": "https://firebase.google.com/static/downloads/brand-guidelines/firebase-brand-assets.zip → Firebase Logo/Primary Logomark/SVG/Logomark_Full Color.svg",
+        "firebase/icon.svg": "https://firebase.google.com/static/downloads/brand-guidelines/firebase-brand-assets.zip → Firebase Logo/Primary Logomark/SVG/Logomark_Monochrome_Black.svg (currentColor, clip dropped)",
+        "firebase/logo.svg": "https://firebase.google.com/static/downloads/brand-guidelines/firebase-brand-assets.zip → Firebase Logo/Primary Lockup/SVG/Primary_Horizontal_Lockup_Full_Color.svg",
+        "firebase/logo-dark.svg": "https://firebase.google.com/static/downloads/brand-guidelines/firebase-brand-assets.zip → Firebase Logo/Primary Lockup/SVG/Primary_Horizontal_Lockup_Full_Color_Inverted.svg",
+        "firebase/logo-mono.svg": "https://firebase.google.com/static/downloads/brand-guidelines/firebase-brand-assets.zip → Firebase Logo/Primary Lockup/SVG/Monochrome_Horizontal_Lockup_Black.svg (currentColor, clip dropped)"
+      },
+      "modeCheck": "A three-color mark: in light mode the yellow flame (#FFC400) is faint on its own, but the red (#DD2C00) and orange (#FF9100) flames that overlap it carry the shape, so the mark reads. Dark mode needs no other file; the lockup's gray wordmark takes the owner's inverted (white) lockup there."
     }
   }
 }
